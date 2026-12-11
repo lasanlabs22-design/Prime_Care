@@ -110,11 +110,16 @@ export function Footer() {
       </div>
 
       <div className="relative border-t border-white/10">
-        <div className="wrap flex flex-col gap-2 py-6 text-xs text-white/50 sm:flex-row sm:justify-between">
-          <p>
+        {/* Copyright left, Lasan Labs credit centred, emergency note right. */}
+        <div className="wrap grid items-center justify-items-center gap-3 py-6 text-center text-xs text-white/50 md:grid-cols-[1fr_auto_1fr] md:text-left">
+          <p className="md:justify-self-start">
             © {new Date().getFullYear()} {site.name}, {site.city}. All rights reserved.
           </p>
-          <p>In a medical emergency, call the hospital immediately or dial 108.</p>
+          <p className="powered-by text-[0.8rem] text-white/60">
+            <span>Powered by</span>
+            <span className="lasan-signature">Lasan Labs</span>
+          </p>
+          <p className="md:justify-self-end md:text-right">In a medical emergency, call the hospital immediately or dial 108.</p>
         </div>
       </div>
     </footer>
