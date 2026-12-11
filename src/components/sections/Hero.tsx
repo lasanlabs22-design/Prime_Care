@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, CalendarCheck, Clock, MapPin, Phone, Star, Stethoscope } from "lucide-react";
+import { ArrowRight, BadgeCheck, CalendarCheck, Clock, GraduationCap, MapPin, Phone, Stethoscope } from "lucide-react";
 import { ParticleLogo } from "@/components/particles/ParticleLogo";
 import { delay } from "@/components/ui/icons";
 import { doctors } from "@/content/doctors";
@@ -20,20 +20,21 @@ export function Hero() {
             Trusted care for <span className="text-brand">women</span>, <span className="text-accent">mothers</span> &amp; families
           </h1>
           <p data-hero style={delay(200)} className="mt-5 max-w-xl text-lead text-muted">
-            Obstetrics &amp; gynaecology, general and laparoscopic surgery, varicose veins, orthopaedics and urology, led by
+            Obstetrics &amp; gynaecology, general and laparoscopic surgery, varicose veins, urology &amp; andrology and orthopaedics, led by
             specialist consultants on SGS Arts College Road, Tirupati.
           </p>
 
-          <ul data-hero style={delay(300)} className="mt-7 grid max-w-xl gap-3 sm:grid-cols-2">
+          <ul data-hero style={delay(300)} className="mt-7 grid max-w-2xl gap-3 sm:grid-cols-3">
             {doctors.map((d) => (
               <li key={d.slug}>
-                <Link href={`/doctors/${d.slug}`} className="card card-hover flex items-center gap-3 p-3">
-                  <span className="icon-badge !h-11 !w-11 shrink-0 !rounded-xl">
-                    <Stethoscope className="h-5 w-5" aria-hidden />
+                <Link href={`/doctors/${d.slug}`} className="card card-hover flex h-full items-start gap-2.5 p-3">
+                  <span className="icon-badge !h-9 !w-9 shrink-0 !rounded-lg">
+                    <Stethoscope className="h-4 w-4" aria-hidden />
                   </span>
                   <span className="min-w-0 leading-tight">
-                    <span className="block truncate font-head text-sm font-semibold text-ink">{d.name}</span>
-                    <span className="block truncate text-xs text-muted">{d.qualifications.join(", ")}</span>
+                    <span className="block font-head text-[0.82rem] font-semibold text-ink">{d.name}</span>
+                    <span className="mt-0.5 block text-xs text-accent-deep">{d.speciality}</span>
+                    <span className="mt-0.5 block text-[0.7rem] text-muted">{d.qualifications.join(", ")}</span>
                   </span>
                 </Link>
               </li>
@@ -49,19 +50,13 @@ export function Hero() {
             </a>
           </div>
 
-          <div data-hero style={delay(500)} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted">
-            <a href={mapsLink} target="_blank" rel="noopener" className="flex items-center gap-2 hover:text-ink">
-              <span className="flex text-amber-400" aria-hidden>
-                {Array.from({ length: 5 }, (_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-current" />
-                ))}
-              </span>
-              <strong className="text-ink">{site.rating.value}/5</strong> Google rating ({site.rating.count} reviews)
-            </a>
-            <span className="flex items-center gap-2">
-              <BadgeCheck className="h-4 w-4 text-accent" aria-hidden /> Specialist-led care
-            </span>
-          </div>
+          <ul data-hero style={delay(500)} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-ink/75">
+            {["Specialist-led care", "Insurance assistance", "Day-care surgery options"].map((t) => (
+              <li key={t} className="flex items-center gap-2">
+                <BadgeCheck className="h-4 w-4 text-accent" aria-hidden /> {t}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Particle logo stage */}
@@ -84,11 +79,11 @@ export function Hero() {
             </div>
             <div className="card absolute right-0 bottom-[10%] flex items-center gap-3 p-3 pr-4">
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-rosesoft text-rose">
-                <Star className="h-5 w-5 fill-current" aria-hidden />
+                <GraduationCap className="h-5 w-5" aria-hidden />
               </span>
               <span className="leading-tight">
-                <span className="block font-head text-sm font-semibold">{site.rating.value} on Google</span>
-                <span className="block text-xs text-muted">{site.rating.count} patient reviews</span>
+                <span className="block font-head text-sm font-semibold">MS-qualified specialists</span>
+                <span className="block text-xs text-muted">Gynaecology, Surgery &amp; Urology</span>
               </span>
             </div>
           </div>
@@ -101,7 +96,7 @@ export function Hero() {
 const actions = [
   { icon: CalendarCheck, title: "Book Appointment", body: "Request a slot with our specialists online.", href: "/contact#book", cta: "Book now" },
   { icon: Phone, title: "Call the Hospital", body: `${site.hours}. Speak to our front desk.`, href: site.phoneHref, cta: site.phone },
-  { icon: Stethoscope, title: "Find a Doctor", body: "Meet our gynaecologist and general surgeon.", href: "/#doctors", cta: "View doctors" },
+  { icon: Stethoscope, title: "Find a Doctor", body: "Meet our gynaecologist, surgeon and urologist.", href: "/#doctors", cta: "View doctors" },
   { icon: MapPin, title: "Visit Us", body: "SGS Arts College Road, STV Nagar, Tirupati.", href: mapsLink, cta: "Get directions", external: true },
 ];
 

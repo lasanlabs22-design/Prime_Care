@@ -11,7 +11,7 @@ export const site = {
   // Google Business listing title.
   descriptor: "Best Gynecologist & Multi Speciality Hospital in Tirupati",
   description:
-    "Prime Care Hospital, Tirupati: multi speciality care in obstetrics & gynaecology, general and laparoscopic surgery, varicose veins, orthopaedics and urology, led by Dr. Rekha P and Dr. Pavan Chandhar D.",
+    "Prime Care Hospital, Tirupati: multi speciality care in obstetrics & gynaecology, general and laparoscopic surgery, varicose veins, urology & andrology and orthopaedics, led by Dr. Rekha P, Dr. Pavan Chandhar D and Dr. Vinay Bharadwaj.",
   // CONFIRM: final production domain.
   url: "https://primecarehospitaltirupati.com",
 
@@ -22,9 +22,6 @@ export const site = {
     postalCode: "517501",
     mapsQuery: "Prime Care Hospital, SGS Arts College Road, Tirupati",
   },
-
-  // Google rating as of Dec 2026. Update periodically.
-  rating: { value: "4.9", count: 80 },
 
   // CONFIRM: number taken from Justdial.
   phone: "+91 97319 92071",

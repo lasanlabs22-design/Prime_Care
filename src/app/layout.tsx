@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Poppins } from "next/font/google";
+import { ContactTransition } from "@/components/intro/ContactTransition";
 import { IntroLoader } from "@/components/intro/IntroLoader";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -78,6 +79,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <IntroLoader />
+        <ContactTransition />
         <Header />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}

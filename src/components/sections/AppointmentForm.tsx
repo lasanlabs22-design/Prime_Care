@@ -96,7 +96,7 @@ export function AppointmentForm({ defaultDept = "", defaultDoctor = "" }: { defa
           <option value="">Any available doctor</option>
           {doctors.map((d) => (
             <option key={d.slug} value={d.slug}>
-              {d.name} ({d.qualifications[1]})
+              {d.name} ({d.speciality})
             </option>
           ))}
         </select>

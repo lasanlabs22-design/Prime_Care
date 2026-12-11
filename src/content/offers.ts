@@ -68,7 +68,7 @@ export const faqs = [
   },
   {
     q: "Which doctor should I see?",
-    a: "For pregnancy, periods, PCOS, fertility or menopause, book with Dr. Rekha P (Obstetrics & Gynaecology). For hernia, gallbladder, piles, varicose veins, lumps or wounds, book with Dr. Pavan Chandhar D (General Surgery). If you are unsure, call us and we will guide you.",
+    a: "For pregnancy, periods, PCOS, fertility or menopause, book with Dr. Rekha P (Obstetrics & Gynaecology). For hernia, gallbladder, piles, varicose veins, lumps or wounds, book with Dr. Pavan Chandhar D (General Surgery). For kidney stones, prostate or urinary problems, and men's fertility or sexual health, book with Dr. Vinay Bharadwaj (Urology & Andrology). If you are unsure, call us and we will guide you.",
   },
   {
     q: "Do you help with health insurance?",

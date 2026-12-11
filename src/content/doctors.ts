@@ -5,6 +5,8 @@ export type Doctor = {
   initials: string;
   qualifications: string[];
   role: string;
+  /** Short label for compact cards. */
+  speciality: string;
   department: string; // department slug
   // Portrait: save as public/images/doctors/<slug>.jpg (see DoctorPortrait).
   intro: string;
@@ -21,6 +23,7 @@ export const doctors: Doctor[] = [
     initials: "RP",
     qualifications: ["MBBS", "MS (OBG)"],
     role: "Consultant Obstetrician & Gynaecologist",
+    speciality: "Gynaecologist",
     department: "obstetrics-gynaecology",
     intro:
       "Leads women's health at Prime Care, from a first period concern to pregnancy, delivery and the years around menopause.",
@@ -61,6 +64,7 @@ export const doctors: Doctor[] = [
     initials: "PC",
     qualifications: ["MBBS", "MS (General Surgery)"],
     role: "Consultant General & Laparoscopic Surgeon",
+    speciality: "General Surgeon",
     department: "general-surgery",
     intro:
       "Leads the surgical team at Prime Care, treating hernia, gallbladder, piles, varicose veins and more with a clear plan from diagnosis to discharge.",
@@ -91,6 +95,47 @@ export const doctors: Doctor[] = [
       "Lumps, lipoma & cysts",
       "Pilonidal sinus",
       "Diabetic foot & wound care",
+      "Circumcision",
+    ],
+  },
+  {
+    slug: "dr-vinay-bharadwaj",
+    name: "Dr. Vinay Bharadwaj",
+    shortName: "Dr. Vinay",
+    initials: "VB",
+    qualifications: ["MBBS", "MS", "DNB"],
+    role: "Consultant Urologist & Andrologist",
+    speciality: "Urologist & Andrologist",
+    department: "urology",
+    intro:
+      "Leads urology and men's health at Prime Care, treating kidney stones, prostate and urinary problems, and male fertility and sexual health concerns.",
+    about: [
+      "Dr. Vinay Bharadwaj holds MBBS, MS and DNB qualifications and practises as a consultant urologist and andrologist: the specialist for the kidneys, bladder, prostate and urinary tract, and for men's reproductive and sexual health.",
+      "Many urology and andrology problems go untreated because patients feel awkward raising them. At Prime Care, Dr. Vinay offers private, straightforward consultations: a clear diagnosis, the treatment options explained in plain language, and a plan that fits your life.",
+    ],
+    brings: [
+      {
+        title: "Stones, prostate and urinary care",
+        body: "Evaluation and treatment for kidney and ureteric stones, an enlarged prostate, recurrent infections and bladder control problems.",
+      },
+      {
+        title: "Men's health, handled privately",
+        body: "Andrology care for male infertility, erectile dysfunction and hormone concerns, discussed in confidence.",
+      },
+      {
+        title: "Surgery only when it is needed",
+        body: "Medicines and lifestyle measures first where they work; a clear surgical plan when they do not.",
+      },
+    ],
+    focus: [
+      "Kidney & ureteric stones",
+      "Prostate enlargement",
+      "Urinary tract infections",
+      "Blood in urine",
+      "Urinary incontinence",
+      "Male infertility",
+      "Erectile dysfunction",
+      "Varicocele & hydrocele",
       "Circumcision",
     ],
   },

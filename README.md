@@ -16,7 +16,7 @@ Deploys to Vercel as-is (`vercel.json`).
 
 | What | File |
 | --- | --- |
-| Phone, WhatsApp, address, hours, domain, Google rating | `src/content/site.ts` |
+| Phone, WhatsApp, address, hours, domain | `src/content/site.ts` |
 | Doctors (bios, focus areas) | `src/content/doctors.ts` |
 | Doctor photos | `public/images/doctors/<slug>.jpg` (picked up automatically at build) |
 | Departments, conditions, procedures | `src/content/departments.ts` |
@@ -36,11 +36,10 @@ Appointment requests open WhatsApp with the details prefilled (no backend needed
 
 ## Before launch
 
-- [ ] Doctor photos: save as `public/images/doctors/dr-rekha-p.jpg` and `dr-pavan-chandhar-d.jpg`, then rebuild
+- [ ] Doctor photos: save as `public/images/doctors/dr-rekha-p.jpg`, `dr-pavan-chandhar-d.jpg` and `dr-vinay-bharadwaj.jpg` (portrait 4:5, about 1200x1500), then rebuild
 - [ ] Logo: `primecare-mark.svg` is traced from the 150px Instagram picture; replace with the official vector file if available
 - [ ] Confirm phone / WhatsApp number (currently from Justdial) in `site.ts`
 - [ ] Confirm "Open 24 hours", insurance/cashless help, and the care package contents
 - [ ] Confirm laparoscopic surgery is offered, and the ortho/urology services list
 - [ ] Replace stock photos in `public/images/` with real hospital photography where possible (Unsplash licence)
 - [ ] Set the production domain in `site.ts` (`url`)
-- [ ] Update the Google rating in `site.ts` periodically

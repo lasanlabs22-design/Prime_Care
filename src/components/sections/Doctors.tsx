@@ -13,38 +13,36 @@ export function Doctors() {
       <div className="wrap">
         <SectionHead
           eyebrow="Our Doctors"
-          title="Meet the specialists behind Prime Care"
+          title="Meet our specialist consultants"
           lead="The consultant who examines you plans your treatment, performs your procedure and sees you through recovery."
         />
 
-        <div className="mt-14 grid gap-8 lg:grid-cols-2">
+        <div className="mt-14 grid gap-7 md:grid-cols-2 xl:grid-cols-3">
           {doctors.map((d, i) => {
             const dept = getDepartment(d.department);
             return (
               <article key={d.slug} data-reveal style={delay(i * 120)} className="card card-hover flex flex-col overflow-hidden">
-                <div className="grid sm:grid-cols-[13rem_1fr]">
-                  <div className="relative">
-                    <DoctorPortrait doctor={d} className="aspect-[4/3] h-full w-full sm:aspect-auto sm:min-h-[17rem]" />
-                    <span className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-lg bg-white/95 px-2.5 py-1.5 text-xs font-semibold text-accent shadow">
-                      <BadgeCheck className="h-4 w-4" aria-hidden /> Consultant
-                    </span>
-                  </div>
-                  <div className="p-6">
-                    <p className="text-xs font-semibold tracking-wide text-accent uppercase">{dept?.name}</p>
-                    <h3 className="mt-1 font-head text-2xl font-semibold">{d.name}</h3>
-                    <p className="mt-1 text-sm text-muted">{d.role}</p>
-                    <ul className="mt-3 flex flex-wrap gap-2">
-                      {d.qualifications.map((q) => (
-                        <li key={q} className="pill">
-                          <GraduationCap className="h-3.5 w-3.5" aria-hidden /> {q}
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="mt-4 text-sm text-ink/80">{d.intro}</p>
-                  </div>
+                <div className="relative">
+                  <DoctorPortrait doctor={d} className="aspect-[5/4] w-full" />
+                  <span className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-lg bg-white/95 px-2.5 py-1.5 text-xs font-semibold text-accent shadow">
+                    <BadgeCheck className="h-4 w-4" aria-hidden /> Consultant
+                  </span>
+                </div>
+                <div className="p-6 pb-0">
+                  <p className="text-xs font-semibold tracking-wide text-accent uppercase">{dept?.name}</p>
+                  <h3 className="mt-1 font-head text-2xl font-semibold">{d.name}</h3>
+                  <p className="mt-1 text-sm text-muted">{d.role}</p>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {d.qualifications.map((q) => (
+                      <li key={q} className="pill">
+                        <GraduationCap className="h-3.5 w-3.5" aria-hidden /> {q}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-4 text-sm text-ink/80">{d.intro}</p>
                 </div>
 
-                <div className="border-t border-line p-6">
+                <div className="p-6">
                   <p className="font-head text-sm font-semibold text-ink">What {d.shortName} brings</p>
                   <ul className="mt-3 space-y-2.5">
                     {d.brings.map((b, k) => (
@@ -67,8 +65,8 @@ export function Doctors() {
                   </ul>
                 </div>
 
-                <div className="mt-auto grid grid-cols-2 gap-2 border-t border-line bg-[#fdfafd] p-4 sm:grid-cols-[1fr_auto_auto]">
-                  <a href={whatsappLink(`Hello Prime Care, I would like an appointment with ${d.name}.`)} target="_blank" rel="noopener" className="btn btn-primary col-span-2 sm:col-span-1">
+                <div className="mt-auto grid grid-cols-2 gap-2 border-t border-line bg-[#fdfafd] p-4">
+                  <a href={whatsappLink(`Hello Prime Care, I would like an appointment with ${d.name}.`)} target="_blank" rel="noopener" className="btn btn-primary col-span-2">
                     <CalendarCheck className="h-4 w-4" aria-hidden /> Book Appointment
                   </a>
                   <a href={site.phoneHref} className="btn btn-outline" aria-label={`Call to book with ${d.name}`}>
@@ -84,7 +82,7 @@ export function Doctors() {
         </div>
 
         <p data-reveal className="mt-8 flex items-center justify-center gap-2 text-center text-sm text-muted">
-          <MessageCircle className="h-4 w-4 text-accent" aria-hidden /> Orthopaedic and urology consultations are also available. Call us for consultant timings.
+          <MessageCircle className="h-4 w-4 text-accent" aria-hidden /> Orthopaedic consultations are also available. Call us for consultant timings.
         </p>
       </div>
     </section>

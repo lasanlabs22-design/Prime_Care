@@ -22,7 +22,8 @@ function build(points: LogoPoints, dust: number) {
     const isDust = i >= points.count;
     if (!isDust) {
       // Layers sit at slightly different depths so the sway reveals the logo's build.
-      target.set([points.pos[i * 2] * half, points.pos[i * 2 + 1] * half, points.layer[i] * 0.16 + (rand() - 0.5) * 0.05], i * 3);
+      const z = points.z ? points.z[i] * half : points.layer[i] * 0.16 + (rand() - 0.5) * 0.05;
+      target.set([points.pos[i * 2] * half, points.pos[i * 2 + 1] * half, z], i * 3);
       const shade = 0.94 + rand() * 0.1;
       color.set([points.col[i * 3] * shade, points.col[i * 3 + 1] * shade, points.col[i * 3 + 2] * shade], i * 3);
     } else {
@@ -111,7 +112,21 @@ export type IntroHandle = { exit: () => void; dispose: () => void };
 
 export const ASSEMBLED_AT = 3.9; // seconds: most particles are home
 
-export function createIntro(canvas: HTMLCanvasElement, opts: { points: LogoPoints; onAssembled: () => void }): IntroHandle {
+type Opts = {
+  points: LogoPoints;
+  onAssembled: () => void;
+  /** Timeline speed multiplier (2 = forms twice as fast). */
+  speed?: number;
+  /** Formed height as a fraction of the screen height. */
+  fit?: number;
+  /** Vertical offset of the centre, as a fraction of screen height (up). */
+  lift?: number;
+};
+
+export function createIntro(canvas: HTMLCanvasElement, opts: Opts): IntroHandle {
+  const speed = opts.speed ?? 1;
+  const fit = opts.fit ?? 0.58;
+  const lift = opts.lift ?? 0.08;
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
   const pr = Math.min(window.devicePixelRatio || 1, 2);
   renderer.setPixelRatio(pr);
@@ -168,9 +183,9 @@ export function createIntro(canvas: HTMLCanvasElement, opts: { points: LogoPoint
     const visH = 2 * camera.position.z * Math.tan((camera.fov * Math.PI) / 360);
     const visW = visH * camera.aspect;
     const logoW = LOGO_H * opts.points.aspect;
-    const scale = Math.min((visH * 0.58) / LOGO_H, (visW * 0.7) / logoW);
+    const scale = Math.min((visH * fit) / LOGO_H, (visW * 0.7) / logoW);
     group.scale.setScalar(scale);
-    group.position.y = visH * 0.08; // centre at ~42% from the top, leaving room for the name
+    group.position.y = visH * lift; // centre above the middle, leaving room for the name
     material.uniforms.uSize.value = Math.max(2.4, Math.min(3.4, 3.1 * scale));
   };
   resize();
@@ -182,7 +197,8 @@ export function createIntro(canvas: HTMLCanvasElement, opts: { points: LogoPoint
   let raf = 0;
 
   const frame = () => {
-    const t = (performance.now() - t0) / 1000;
+    const real = (performance.now() - t0) / 1000;
+    const t = real * speed;
     const u = material.uniforms;
     u.uT.value = t;
     if (!assembled && t > ASSEMBLED_AT) {
@@ -191,7 +207,7 @@ export function createIntro(canvas: HTMLCanvasElement, opts: { points: LogoPoint
     }
     const sweepT = t - ASSEMBLED_AT + 0.4;
     u.uSweep.value = sweepT > 0 ? -3.2 + ((sweepT % 3.2) / 1.8) * 6.4 : -9;
-    if (exitAt > 0) u.uExit.value = Math.min(1.2, (t - exitAt) / 1.4);
+    if (exitAt > 0) u.uExit.value = Math.min(1.2, (real - exitAt) / 1.3);
 
     pointer.sx += (pointer.x - pointer.sx) * 0.04;
     pointer.sy += (pointer.y - pointer.sy) * 0.04;
@@ -207,7 +223,7 @@ export function createIntro(canvas: HTMLCanvasElement, opts: { points: LogoPoint
 
   return {
     exit() {
-      if (exitAt < 0) exitAt = (performance.now() - t0) / 1000;
+      if (exitAt < 0) exitAt = (performance.now() - t0) / 1000; // real seconds
     },
     dispose() {
       cancelAnimationFrame(raf);

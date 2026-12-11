@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CircleCheck, HeartHandshake, Star, Stethoscope, UserRound } from "lucide-react";
+import { ArrowRight, CircleCheck, Clock, HeartHandshake, Stethoscope, UserRound } from "lucide-react";
 import { delay } from "@/components/ui/icons";
 import { departments } from "@/content/departments";
 import { doctors } from "@/content/doctors";
 import { site } from "@/content/site";
 
 const points = [
-  "Specialist consultants in Obstetrics & Gynaecology and General Surgery",
+  "Specialist consultants in Gynaecology, General Surgery and Urology",
   "Normal delivery, C-section and high-risk pregnancy care",
   "Laparoscopic and day-care surgery options where suitable",
   "Clear treatment plan and costs explained before admission",
@@ -15,11 +15,13 @@ const points = [
   "Follow-up care until you are fully recovered",
 ];
 
+const treatments = departments.reduce((n, d) => n + d.procedures.length, 0);
+
 const stats = [
-  { icon: Star, value: `${site.rating.value}/5`, label: "Google rating" },
-  { icon: HeartHandshake, value: String(site.rating.count), label: "Google reviews" },
   { icon: Stethoscope, value: String(departments.length), label: "Specialities" },
   { icon: UserRound, value: String(doctors.length), label: "Lead consultants" },
+  { icon: HeartHandshake, value: `${treatments}+`, label: "Treatments" },
+  { icon: Clock, value: "24 hrs", label: "Open daily" },
 ];
 
 export function About() {
@@ -36,8 +38,8 @@ export function About() {
             </div>
           </div>
           <div className="absolute bottom-6 left-6 rounded-2xl bg-brand p-5 text-white shadow-xl">
-            <p className="font-head text-3xl font-bold">{site.rating.value}★</p>
-            <p className="text-xs text-white/75">Rated by patients on Google</p>
+            <p className="font-head text-3xl font-bold">24 hrs</p>
+            <p className="text-xs text-white/75">{site.tagline}</p>
           </div>
         </div>
 

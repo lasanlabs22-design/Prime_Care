@@ -13,6 +13,8 @@ export type LogoPoints = {
   pos: Float32Array; // x, y
   col: Float32Array; // r, g, b (0..1)
   layer: Float32Array;
+  /** Optional real depth (same units as pos); overrides the layer offset. */
+  z?: Float32Array;
 };
 
 type Pixels = { w: number; h: number; data: Uint8ClampedArray; solid: Uint32Array };
