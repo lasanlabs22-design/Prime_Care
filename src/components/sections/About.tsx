@@ -28,16 +28,17 @@ export function About() {
   return (
     <section id="about" className="section">
       <div className="wrap grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-        <div data-reveal className="relative pb-10 sm:pr-10">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-xl">
-            <Image src="/images/reception.jpg" alt="Bright hospital reception and waiting area" fill sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover" />
+        <div data-reveal className="relative mx-auto w-full max-w-lg pb-8 lg:max-w-none">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-lilac shadow-xl">
+            <Image
+              src="/images/team.png"
+              alt="The Prime Care consultants: Dr. Vinay Bharadwaj, Dr. Rekha P and Dr. Pavan Chandhar D"
+              fill
+              sizes="(min-width: 1024px) 45vw, 92vw"
+              className="object-cover object-top"
+            />
           </div>
-          <div className="absolute right-0 bottom-0 w-1/2 overflow-hidden rounded-2xl border-[6px] border-white shadow-xl">
-            <div className="relative aspect-[4/3]">
-              <Image src="/images/newborn.jpg" alt="A newborn sleeping peacefully" fill sizes="25vw" className="object-cover" />
-            </div>
-          </div>
-          <div className="absolute bottom-6 left-6 rounded-2xl bg-brand p-5 text-white shadow-xl">
+          <div className="absolute -bottom-2 left-6 rounded-2xl bg-brand p-5 text-white shadow-xl">
             <p className="font-head text-3xl font-bold">24 hrs</p>
             <p className="text-xs text-white/75">{site.tagline}</p>
           </div>

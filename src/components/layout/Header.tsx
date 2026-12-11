@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ChevronDown, Clock, Facebook, Instagram, MapPin, Menu, Phone, X, Youtube } from "lucide-react";
+import { ChevronDown, Clock, MapPin, Menu, Phone, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { departments } from "@/content/departments";
 import { site } from "@/content/site";
 
@@ -34,17 +35,7 @@ function TopBar() {
             <Phone className="h-3.5 w-3.5 text-[#7fd6d2]" aria-hidden />
             <span className="hidden sm:inline">Appointments &amp; Emergency:</span> {site.phone}
           </a>
-          <span className="flex items-center gap-3">
-            <a href={site.social.instagram} target="_blank" rel="noopener" aria-label="Prime Care on Instagram" className="text-white/80 hover:text-white">
-              <Instagram className="h-4 w-4" />
-            </a>
-            <a href={site.social.youtube} target="_blank" rel="noopener" aria-label="Prime Care on YouTube" className="text-white/80 hover:text-white">
-              <Youtube className="h-4 w-4" />
-            </a>
-            <a href={site.social.facebook} target="_blank" rel="noopener" aria-label="Prime Care on Facebook" className="text-white/80 hover:text-white">
-              <Facebook className="h-4 w-4" />
-            </a>
-          </span>
+          <SocialLinks size="sm" />
         </div>
       </div>
     </div>

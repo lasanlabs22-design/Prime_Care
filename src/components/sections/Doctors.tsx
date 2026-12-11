@@ -23,7 +23,7 @@ export function Doctors() {
             return (
               <article key={d.slug} data-reveal style={delay(i * 120)} className="card card-hover flex flex-col overflow-hidden">
                 <div className="relative">
-                  <DoctorPortrait doctor={d} className="aspect-[5/4] w-full" />
+                  <DoctorPortrait doctor={d} className="aspect-[9/10] w-full" />
                   <span className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-lg bg-white/95 px-2.5 py-1.5 text-xs font-semibold text-accent shadow">
                     <BadgeCheck className="h-4 w-4" aria-hidden /> Consultant
                   </span>

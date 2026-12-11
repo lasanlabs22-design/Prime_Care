@@ -22,7 +22,7 @@ export function DoctorPortrait({ doctor, className = "", priority = false }: { d
   if (photo) {
     return (
       <div className={`relative overflow-hidden bg-lilac ${className}`}>
-        <Image src={photo} alt={`Portrait of ${doctor.name}`} fill priority={priority} sizes="(min-width: 1024px) 30vw, 90vw" className="object-cover object-top" />
+        <Image src={photo} alt={`Portrait of ${doctor.name}`} fill priority={priority} sizes="(min-width: 1280px) 400px, (min-width: 768px) 45vw, 92vw" className="object-cover object-top" />
       </div>
     );
   }

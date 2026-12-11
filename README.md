@@ -36,7 +36,7 @@ Appointment requests open WhatsApp with the details prefilled (no backend needed
 
 ## Before launch
 
-- [ ] Doctor photos: save as `public/images/doctors/dr-rekha-p.jpg`, `dr-pavan-chandhar-d.jpg` and `dr-vinay-bharadwaj.jpg` (portrait 4:5, about 1200x1500), then rebuild
+- [x] Doctor photos added (`public/images/doctors/<slug>.png`, 512x568). Higher-resolution versions would look sharper on retina screens
 - [ ] Logo: `primecare-mark.svg` is traced from the 150px Instagram picture; replace with the official vector file if available
 - [ ] Confirm phone / WhatsApp number (currently from Justdial) in `site.ts`
 - [ ] Confirm "Open 24 hours", insurance/cashless help, and the care package contents
