@@ -46,4 +46,6 @@ Appointment requests open WhatsApp with the details prefilled (no backend needed
 
 ## Link previews
 
-`src/app/opengraph-image.jpg` (1200x630, about 120 KB) is the card shown when the site is shared on WhatsApp, Facebook or X. Keep it under 300 KB so WhatsApp displays it. Inner pages reuse it via `src/lib/share.ts`.
+`src/app/opengraph-image.jpg` (1200x630, about 95 KB) is the card shown when the site is shared on WhatsApp, Facebook or X. Keep it under 300 KB so WhatsApp displays it. Inner pages reuse it via `src/lib/share.ts`.
+
+All essential content sits in the centre 600px of the card, because WhatsApp often crops previews to a centre square.
