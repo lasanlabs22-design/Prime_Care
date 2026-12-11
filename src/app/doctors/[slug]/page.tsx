@@ -9,6 +9,7 @@ import { delay } from "@/components/ui/icons";
 import { getDepartment } from "@/content/departments";
 import { doctors, getDoctor } from "@/content/doctors";
 import { site, whatsappLink } from "@/content/site";
+import { shareMeta } from "@/lib/share";
 
 export function generateStaticParams() {
   return doctors.map((d) => ({ slug: d.slug }));
@@ -18,10 +19,12 @@ export async function generateMetadata({ params }: PageProps<"/doctors/[slug]">)
   const { slug } = await params;
   const d = getDoctor(slug);
   if (!d) return {};
+  const description = `${d.name} (${d.qualifications.join(", ")}), ${d.role} at ${site.name}, Tirupati. ${d.intro}`;
   return {
     title: `${d.name}, ${d.qualifications.join(", ")} | ${d.role}`,
-    description: `${d.name} (${d.qualifications.join(", ")}), ${d.role} at ${site.name}, Tirupati. ${d.intro}`,
+    description,
     alternates: { canonical: `/doctors/${d.slug}` },
+    ...shareMeta(`${d.name}, ${d.role} | ${site.name}, Tirupati`, description, `/doctors/${d.slug}`),
   };
 }
 

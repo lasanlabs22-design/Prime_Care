@@ -10,6 +10,7 @@ import { delay, deptIcon } from "@/components/ui/icons";
 import { departments, getDepartment } from "@/content/departments";
 import { getDoctor } from "@/content/doctors";
 import { site, whatsappLink } from "@/content/site";
+import { shareMeta } from "@/lib/share";
 
 export function generateStaticParams() {
   return departments.map((d) => ({ slug: d.slug }));
@@ -19,10 +20,12 @@ export async function generateMetadata({ params }: PageProps<"/departments/[slug
   const { slug } = await params;
   const d = getDepartment(slug);
   if (!d) return {};
+  const description = `${d.summary} ${d.procedures.map((p) => p.name).slice(0, 6).join(", ")} at Prime Care Hospital, Tirupati.`;
   return {
     title: `${d.name} in Tirupati`,
-    description: `${d.summary} ${d.procedures.map((p) => p.name).slice(0, 6).join(", ")} at Prime Care Hospital, Tirupati.`,
+    description,
     alternates: { canonical: `/departments/${d.slug}` },
+    ...shareMeta(`${d.name} in Tirupati | Prime Care Hospital`, description, `/departments/${d.slug}`),
   };
 }
 

@@ -3,6 +3,15 @@
  * Items marked CONFIRM came from third-party directories (Justdial / IndiaOnline),
  * not from the hospital. Verify with the client before launch.
  */
+
+function siteUrl() {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
+  if (explicit) return explicit.replace(/\/$/, "");
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
+  if (vercel) return `https://${vercel}`;
+  return "http://localhost:3000";
+}
+
 export const site = {
   name: "Prime Care Hospital",
   shortName: "Prime Care",
@@ -12,8 +21,13 @@ export const site = {
   descriptor: "Best Gynecologist & Multi Speciality Hospital in Tirupati",
   description:
     "Prime Care Hospital, Tirupati: multi speciality care in obstetrics & gynaecology, general and laparoscopic surgery, varicose veins, urology & andrology and orthopaedics, led by Dr. Rekha P, Dr. Pavan Chandhar D and Dr. Vinay Bharadwaj.",
-  // CONFIRM: final production domain.
-  url: "https://primecarehospitaltirupati.com",
+  // Absolute site address for share cards, canonical links and the sitemap.
+  // Set NEXT_PUBLIC_SITE_URL once a custom domain is live; until then Vercel's
+  // production domain is used automatically (VERCEL_PROJECT_PRODUCTION_URL).
+  url: siteUrl(),
+  /** Short pitch for link previews (WhatsApp, Facebook, X). */
+  shareDescription:
+    "Multi speciality hospital in Tirupati for women's health, surgery and urology. Specialist consultants Dr. Rekha P (OBG), Dr. Pavan Chandhar D (General Surgery) and Dr. Vinay Bharadwaj (Urology). Book an appointment online.",
 
   // Matches the Google Business listing.
   address: {
@@ -23,9 +37,11 @@ export const site = {
     mapsQuery: "Prime Care Hospital, SGS Arts College Road, Tirupati",
   },
 
-  // CONFIRM: number taken from Justdial.
+  // Primary number (also used for WhatsApp) and the second hospital line from the client.
   phone: "+91 97319 92071",
   phoneHref: "tel:+919731992071",
+  phone2: "+91 91218 21843",
+  phone2Href: "tel:+919121821843",
   whatsapp: "919731992071",
 
   // CONFIRM: Justdial lists the hospital as open 24 hours.

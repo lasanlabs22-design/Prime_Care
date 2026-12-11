@@ -27,13 +27,18 @@ export function Appointment({ defaultDept, defaultDoctor, id = "book" }: { defau
                 ))}
               </ul>
               <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                <a href={site.phoneHref} className="flex items-center gap-3 rounded-xl bg-white/10 p-4 transition-colors hover:bg-white/15">
-                  <Phone className="h-5 w-5 text-[#7fd6d2]" aria-hidden />
+                <div className="flex items-center gap-3 rounded-xl bg-white/10 p-4">
+                  <Phone className="h-5 w-5 shrink-0 text-[#7fd6d2]" aria-hidden />
                   <span className="leading-tight">
                     <span className="block text-xs text-white/60">Call us</span>
-                    <span className="font-head font-semibold">{site.phone}</span>
+                    <a href={site.phoneHref} className="block font-head font-semibold hover:underline">
+                      {site.phone}
+                    </a>
+                    <a href={site.phone2Href} className="mt-0.5 block font-head font-semibold hover:underline">
+                      {site.phone2}
+                    </a>
                   </span>
-                </a>
+                </div>
                 <a href={whatsappLink("Hello Prime Care, I would like to book an appointment.")} target="_blank" rel="noopener" className="flex items-center gap-3 rounded-xl bg-white/10 p-4 transition-colors hover:bg-white/15">
                   <MessageCircle className="h-5 w-5 text-[#7fd6d2]" aria-hidden />
                   <span className="leading-tight">

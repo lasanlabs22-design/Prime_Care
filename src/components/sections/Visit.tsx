@@ -6,7 +6,6 @@ import { mapsEmbed, mapsLink, site } from "@/content/site";
 export function Visit() {
   const cards = [
     { icon: MapPin, title: "Address", body: `${site.address.line1}, ${site.address.line2}`, href: mapsLink, cta: "Get directions", external: true },
-    { icon: Phone, title: "Phone", body: site.phone, href: site.phoneHref, cta: "Call now" },
     { icon: Clock, title: "Timings", body: site.hours, href: "/contact#book", cta: "Book appointment" },
   ];
   return (
@@ -14,14 +13,31 @@ export function Visit() {
       <div className="wrap">
         <SectionHead eyebrow="Visit Us" title="Find Prime Care Hospital" />
         <div className="mt-12 grid gap-5 md:grid-cols-3">
+          {/* Two hospital lines, each its own tap-to-call link. */}
+          <div data-reveal style={delay(80)} className="card card-hover flex items-start gap-4 p-6 order-2">
+            <span className="icon-badge shrink-0">
+              <Phone className="h-6 w-6" aria-hidden />
+            </span>
+            <span>
+              <span className="block font-head font-semibold text-ink">Phone</span>
+              {[
+                [site.phone, site.phoneHref],
+                [site.phone2, site.phone2Href],
+              ].map(([n, href]) => (
+                <a key={n} href={href} className="mt-1 flex items-center gap-2 text-sm text-muted hover:text-brand">
+                  {n} <span className="font-head text-xs font-semibold text-brand">Call</span>
+                </a>
+              ))}
+            </span>
+          </div>
           {cards.map((c, i) => (
             <a
               key={c.title}
               href={c.href}
               {...(c.external ? { target: "_blank", rel: "noopener" } : {})}
               data-reveal
-              style={delay(i * 80)}
-              className="card card-hover flex items-start gap-4 p-6"
+              style={delay(i * 160)}
+              className={`card card-hover flex items-start gap-4 p-6 ${i === 0 ? "order-1" : "order-3"}`}
             >
               <span className="icon-badge shrink-0">
                 <c.icon className="h-6 w-6" aria-hidden />
