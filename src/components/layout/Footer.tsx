@@ -97,9 +97,14 @@ export function Footer() {
             </li>
             <li className="flex gap-3">
               <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#7fd6d2]" aria-hidden />
-              <a href={site.phoneHref} className="hover:text-white">
-                {site.phone}
-              </a>
+              <span className="flex flex-col gap-1">
+                <a href={site.phoneHref} className="hover:text-white">
+                  {site.phone}
+                </a>
+                <a href={site.phone2Href} className="hover:text-white">
+                  {site.phone2}
+                </a>
+              </span>
             </li>
             <li className="flex gap-3">
               <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#7fd6d2]" aria-hidden />

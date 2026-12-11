@@ -23,13 +23,19 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   alternates: { canonical: "/" },
+  // Share card image comes from app/opengraph-image.jpg and app/twitter-image.jpg.
   openGraph: {
     type: "website",
     siteName: site.name,
     title: `${site.name}, Tirupati | ${site.tagline}`,
-    description: site.description,
+    description: site.shareDescription,
     url: "/",
     locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name}, Tirupati | ${site.tagline}`,
+    description: site.shareDescription,
   },
   robots: { index: true, follow: true },
 };
@@ -56,7 +62,7 @@ const jsonLd = {
   name: site.name,
   description: site.description,
   url: site.url,
-  telephone: site.phone,
+  telephone: [site.phone, site.phone2],
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address.line1,

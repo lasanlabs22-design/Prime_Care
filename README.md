@@ -16,7 +16,7 @@ Deploys to Vercel as-is (`vercel.json`).
 
 | What | File |
 | --- | --- |
-| Phone, WhatsApp, address, hours, domain | `src/content/site.ts` |
+| Phone numbers, WhatsApp, address, hours, share description | `src/content/site.ts` |
 | Doctors (bios, focus areas) | `src/content/doctors.ts` |
 | Doctor photos | `public/images/doctors/<slug>.jpg` (picked up automatically at build) |
 | Departments, conditions, procedures | `src/content/departments.ts` |
@@ -38,8 +38,12 @@ Appointment requests open WhatsApp with the details prefilled (no backend needed
 
 - [x] Doctor photos added (`public/images/doctors/<slug>.png`, 512x568). Higher-resolution versions would look sharper on retina screens
 - [ ] Logo: `primecare-mark.svg` is traced from the 150px Instagram picture; replace with the official vector file if available
-- [ ] Confirm phone / WhatsApp number (currently from Justdial) in `site.ts`
+- [ ] Confirm +91 97319 92071 is the right WhatsApp number (second line +91 91218 21843 is from the client)
 - [ ] Confirm "Open 24 hours", insurance/cashless help, and the care package contents
 - [ ] Confirm laparoscopic surgery is offered, and the ortho/urology services list
 - [ ] Replace stock photos in `public/images/` with real hospital photography where possible (Unsplash licence)
-- [ ] Set the production domain in `site.ts` (`url`)
+- [ ] When a custom domain is added, set `NEXT_PUBLIC_SITE_URL` in Vercel (until then the Vercel production URL is used for share cards and canonical links)
+
+## Link previews
+
+`src/app/opengraph-image.jpg` (1200x630, about 120 KB) is the card shown when the site is shared on WhatsApp, Facebook or X. Keep it under 300 KB so WhatsApp displays it. Inner pages reuse it via `src/lib/share.ts`.
