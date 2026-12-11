@@ -7,8 +7,8 @@ import { doctors } from "@/content/doctors";
 import { site, whatsappLink } from "@/content/site";
 
 const field =
-  "mt-2 w-full rounded-xl border-0 bg-white/10 px-4 py-3.5 text-white ring-1 ring-white/15 placeholder:text-white/40 transition focus:bg-white/15 focus:ring-2 focus:ring-sky-300 focus:outline-none [color-scheme:dark]";
-const label = "text-xs font-bold tracking-[0.14em] text-white/60 uppercase";
+  "mt-1.5 w-full rounded-xl border border-line bg-[#fdfafd] px-4 py-3 text-ink placeholder:text-muted/60 transition focus:border-accent focus:bg-white focus:ring-2 focus:ring-accent/20 focus:outline-none";
+const label = "text-sm font-semibold text-ink";
 
 /**
  * No backend: the request is handed to WhatsApp with every detail prefilled,
@@ -39,19 +39,19 @@ export function AppointmentForm({ defaultDept = "", defaultDoctor = "" }: { defa
   if (sent) {
     return (
       <div className="flex min-h-[24rem] flex-col items-start justify-center" role="status">
-        <span className="grid h-14 w-14 place-items-center rounded-2xl bg-mint/20 text-mint">
+        <span className="grid h-14 w-14 place-items-center rounded-2xl bg-mintsoft text-accent">
           <MessageCircle className="h-6 w-6" aria-hidden />
         </span>
-        <h3 className="mt-6 text-h3 text-white">Your request is ready in WhatsApp.</h3>
-        <p className="mt-3 max-w-md text-white/70">
+        <h3 className="mt-6 text-h3">Your request is ready in WhatsApp.</h3>
+        <p className="mt-3 max-w-md text-muted">
           Press send in WhatsApp and our front desk will confirm your appointment time. If WhatsApp did not open, call us
           directly.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href={site.phoneHref} className="btn btn-light">
+          <a href={site.phoneHref} className="btn btn-accent">
             <Phone className="h-4 w-4" aria-hidden /> {site.phone}
           </a>
-          <button type="button" onClick={() => setSent(false)} className="btn btn-outline-light">
+          <button type="button" onClick={() => setSent(false)} className="btn btn-outline">
             New request
           </button>
         </div>
@@ -62,11 +62,11 @@ export function AppointmentForm({ defaultDept = "", defaultDoctor = "" }: { defa
   return (
     <form onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2">
       <label className="block">
-        <span className={label}>Full name</span>
+        <span className={label}>Full name <span className="text-rose">*</span></span>
         <input name="name" required autoComplete="name" placeholder="Your name" className={field} />
       </label>
       <label className="block">
-        <span className={label}>Mobile number</span>
+        <span className={label}>Mobile number <span className="text-rose">*</span></span>
         <input
           name="phone"
           required
@@ -82,9 +82,9 @@ export function AppointmentForm({ defaultDept = "", defaultDoctor = "" }: { defa
       <label className="block">
         <span className={label}>Speciality</span>
         <select name="dept" defaultValue={defaultDept} className={field}>
-          <option value="" className="text-ink">Not sure, please guide me</option>
+          <option value="">Not sure, please guide me</option>
           {departments.map((d) => (
-            <option key={d.slug} value={d.slug} className="text-ink">
+            <option key={d.slug} value={d.slug}>
               {d.name}
             </option>
           ))}
@@ -93,9 +93,9 @@ export function AppointmentForm({ defaultDept = "", defaultDoctor = "" }: { defa
       <label className="block">
         <span className={label}>Doctor</span>
         <select name="doctor" defaultValue={defaultDoctor} className={field}>
-          <option value="" className="text-ink">Any available doctor</option>
+          <option value="">Any available doctor</option>
           {doctors.map((d) => (
-            <option key={d.slug} value={d.slug} className="text-ink">
+            <option key={d.slug} value={d.slug}>
               {d.name} ({d.qualifications[1]})
             </option>
           ))}
@@ -110,8 +110,8 @@ export function AppointmentForm({ defaultDept = "", defaultDoctor = "" }: { defa
         <textarea name="message" rows={3} placeholder="e.g. pain in lower abdomen for two weeks" className={`${field} resize-none`} />
       </label>
       <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-white/50">Sends your request to our front desk on WhatsApp. We confirm the time with you.</p>
-        <button type="submit" className="btn btn-light shrink-0">
+        <p className="text-xs text-muted">Sends your request to our front desk on WhatsApp. We confirm the time with you.</p>
+        <button type="submit" className="btn btn-primary shrink-0">
           Request Appointment <ArrowRight className="h-4 w-4" aria-hidden />
         </button>
       </div>

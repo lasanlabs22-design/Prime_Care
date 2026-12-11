@@ -1,121 +1,134 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Phone, Star } from "lucide-react";
-import { Mark } from "@/components/brand/Mark";
-import { deptIcon } from "@/components/ui/icons";
-import { departments } from "@/content/departments";
+import { ArrowRight, BadgeCheck, CalendarCheck, Clock, MapPin, Phone, Star, Stethoscope } from "lucide-react";
+import { ParticleLogo } from "@/components/particles/ParticleLogo";
+import { delay } from "@/components/ui/icons";
 import { doctors } from "@/content/doctors";
 import { mapsLink, site } from "@/content/site";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden pt-28 pb-16 lg:pt-36 lg:pb-24">
-      {/* Light wash */}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_60%_at_85%_10%,#dceafe_0%,transparent_70%),radial-gradient(50%_50%_at_0%_100%,#e3f6f2_0%,transparent_70%)]" />
+    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#fbf6fb_0%,#ffffff_70%)]">
+      <div aria-hidden className="absolute -top-32 -right-32 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(closest-side,rgb(0_158_154/0.12),transparent)]" />
+      <div aria-hidden className="absolute -bottom-40 -left-40 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(closest-side,rgb(80_28_84/0.08),transparent)]" />
 
-      <div className="wrap grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+      <div className="wrap relative grid items-center gap-10 pt-12 pb-32 lg:grid-cols-[1.1fr_1fr] lg:pt-16 lg:pb-40">
         <div>
-          <p data-hero className="chip">
-            <span className="pulse-dot h-2 w-2 rounded-full bg-mint" aria-hidden />
-            {site.hours} · SGS Arts College Road, Tirupati
+          <p data-hero className="pill">
+            <span className="pulse-dot h-2 w-2 rounded-full bg-accent" aria-hidden /> Multi Speciality Hospital in Tirupati
           </p>
-
-          <h1 data-hero style={{ "--d": "120ms" } as React.CSSProperties} className="mt-7 text-display text-ink">
-            Committed to care, <em className="text-brand">from first consult</em> to full recovery.
+          <h1 data-hero style={delay(100)} className="mt-5 text-display">
+            Trusted care for <span className="text-brand">women</span>, <span className="text-accent">mothers</span> &amp; families
           </h1>
-
-          <p data-hero style={{ "--d": "240ms" } as React.CSSProperties} className="mt-7 max-w-xl text-lead text-muted">
-            A multi speciality hospital for women&apos;s health and surgery in Tirupati, where you are seen, treated and followed up by
-            the same specialist consultants.
+          <p data-hero style={delay(200)} className="mt-5 max-w-xl text-lead text-muted">
+            Obstetrics &amp; gynaecology, general and laparoscopic surgery, varicose veins, orthopaedics and urology, led by
+            specialist consultants on SGS Arts College Road, Tirupati.
           </p>
 
-          <div data-hero style={{ "--d": "360ms" } as React.CSSProperties} className="mt-9 flex flex-wrap gap-3">
-            <Link href="/contact#book" className="btn btn-primary">
-              Book an Appointment <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
-            <a href={site.phoneHref} className="btn btn-ghost">
-              <Phone className="h-4 w-4" aria-hidden /> {site.phone}
-            </a>
-          </div>
-
-          <a
-            href={mapsLink}
-            target="_blank"
-            rel="noopener"
-            data-hero
-            style={{ "--d": "420ms" } as React.CSSProperties}
-            className="mt-8 inline-flex items-center gap-3 text-sm text-muted hover:text-ink"
-          >
-            <span className="flex text-amber-400" aria-hidden>
-              {Array.from({ length: 5 }, (_, i) => (
-                <Star key={i} className="h-4 w-4 fill-current" />
-              ))}
-            </span>
-            <span>
-              <strong className="text-ink">{site.rating.value}</strong> on Google · {site.rating.count} patient reviews
-            </span>
-          </a>
-
-          <ul data-hero style={{ "--d": "480ms" } as React.CSSProperties} className="mt-8 grid gap-3 sm:grid-cols-2">
+          <ul data-hero style={delay(300)} className="mt-7 grid max-w-xl gap-3 sm:grid-cols-2">
             {doctors.map((d) => (
               <li key={d.slug}>
-                <Link
-                  href={`/doctors/${d.slug}`}
-                  className="group flex items-center gap-4 rounded-2xl bg-white/80 p-3 pr-5 shadow-[0_0_0_1px_var(--line)] backdrop-blur transition-shadow hover:shadow-[0_0_0_1px_var(--brand)]"
-                >
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand to-brand-deep font-serif text-lg text-white">
-                    {d.initials}
+                <Link href={`/doctors/${d.slug}`} className="card card-hover flex items-center gap-3 p-3">
+                  <span className="icon-badge !h-11 !w-11 shrink-0 !rounded-xl">
+                    <Stethoscope className="h-5 w-5" aria-hidden />
                   </span>
-                  <span className="min-w-0">
-                    <span className="block truncate font-bold text-ink">{d.name}</span>
+                  <span className="min-w-0 leading-tight">
+                    <span className="block truncate font-head text-sm font-semibold text-ink">{d.name}</span>
                     <span className="block truncate text-xs text-muted">{d.qualifications.join(", ")}</span>
                   </span>
-                  <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-brand transition-transform group-hover:translate-x-1" aria-hidden />
                 </Link>
               </li>
             ))}
           </ul>
-        </div>
 
-        <div data-hero style={{ "--d": "200ms" } as React.CSSProperties} className="relative">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-[0_60px_120px_-50px_rgb(6_48_110/0.55)] sm:aspect-[5/5] lg:aspect-[4/5]">
-            <Image
-              src="/images/hero-theatre.jpg"
-              alt="A bright, spotless operation theatre with surgical lights"
-              fill
-              priority
-              sizes="(min-width: 1024px) 45vw, 92vw"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#06306e]/70 via-transparent to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-              <p className="text-xs font-bold tracking-[0.2em] text-white/70 uppercase">Specialities</p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {departments.map((d) => {
-                  const Icon = deptIcon[d.icon];
-                  return (
-                    <li key={d.slug}>
-                      <Link
-                        href={`/departments/${d.slug}`}
-                        className="flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-2 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white hover:text-brand-deep"
-                      >
-                        <Icon className="h-4 w-4" aria-hidden /> {d.short}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
+          <div data-hero style={delay(400)} className="mt-8 flex flex-wrap gap-3">
+            <Link href="/contact#book" className="btn btn-primary">
+              <CalendarCheck className="h-4 w-4" aria-hidden /> Book Appointment
+            </Link>
+            <a href={site.phoneHref} className="btn btn-accent">
+              <Phone className="h-4 w-4" aria-hidden /> Call {site.phone}
+            </a>
           </div>
 
-          <div className="absolute -top-5 -left-4 flex items-center gap-3 rounded-2xl bg-white p-3 pr-5 shadow-[0_20px_50px_-20px_rgb(11_27_51/0.35)] sm:-left-8">
-            <Mark className="h-11 w-11" />
-            <div className="leading-tight">
-              <p className="text-sm font-bold text-ink">Consultant-led care</p>
-              <p className="text-xs text-muted">OBG · Surgery · Ortho · Urology</p>
+          <div data-hero style={delay(500)} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted">
+            <a href={mapsLink} target="_blank" rel="noopener" className="flex items-center gap-2 hover:text-ink">
+              <span className="flex text-amber-400" aria-hidden>
+                {Array.from({ length: 5 }, (_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-current" />
+                ))}
+              </span>
+              <strong className="text-ink">{site.rating.value}/5</strong> Google rating ({site.rating.count} reviews)
+            </a>
+            <span className="flex items-center gap-2">
+              <BadgeCheck className="h-4 w-4 text-accent" aria-hidden /> Specialist-led care
+            </span>
+          </div>
+        </div>
+
+        {/* Particle logo stage */}
+        <div data-hero style={delay(150)} className="relative">
+          <div className="relative mx-auto aspect-square w-full max-w-[34rem]">
+            <div aria-hidden className="absolute inset-[6%] rounded-full bg-white shadow-[0_40px_100px_-40px_rgb(80_28_84/0.35)] ring-1 ring-line" />
+            <div aria-hidden className="absolute inset-[14%] rounded-full border border-dashed border-accent/30" />
+            <div className="absolute inset-0">
+              <ParticleLogo count={5200} fit={0.6} size={2.1} />
+            </div>
+
+            <div className="card absolute top-[8%] -left-2 flex items-center gap-3 p-3 pr-4 sm:left-0">
+              <span className="icon-badge !h-10 !w-10 !rounded-xl">
+                <Clock className="h-5 w-5" aria-hidden />
+              </span>
+              <span className="leading-tight">
+                <span className="block font-head text-sm font-semibold">{site.hours}</span>
+                <span className="block text-xs text-muted">Deliveries &amp; emergencies</span>
+              </span>
+            </div>
+            <div className="card absolute right-0 bottom-[10%] flex items-center gap-3 p-3 pr-4">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-rosesoft text-rose">
+                <Star className="h-5 w-5 fill-current" aria-hidden />
+              </span>
+              <span className="leading-tight">
+                <span className="block font-head text-sm font-semibold">{site.rating.value} on Google</span>
+                <span className="block text-xs text-muted">{site.rating.count} patient reviews</span>
+              </span>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+const actions = [
+  { icon: CalendarCheck, title: "Book Appointment", body: "Request a slot with our specialists online.", href: "/contact#book", cta: "Book now" },
+  { icon: Phone, title: "Call the Hospital", body: `${site.hours}. Speak to our front desk.`, href: site.phoneHref, cta: site.phone },
+  { icon: Stethoscope, title: "Find a Doctor", body: "Meet our gynaecologist and general surgeon.", href: "/#doctors", cta: "View doctors" },
+  { icon: MapPin, title: "Visit Us", body: "SGS Arts College Road, STV Nagar, Tirupati.", href: mapsLink, cta: "Get directions", external: true },
+];
+
+/** Quick-action cards overlapping the bottom of the hero. */
+export function QuickActions() {
+  return (
+    <section className="relative z-10 -mt-20 lg:-mt-24">
+      <div className="wrap grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {actions.map((a, i) => (
+          <a
+            key={a.title}
+            href={a.href}
+            {...(a.external ? { target: "_blank", rel: "noopener" } : {})}
+            data-reveal
+            style={delay(i * 80)}
+            className={`card card-hover group flex flex-col p-6 ${i === 0 ? "!border-brand bg-brand text-white" : ""}`}
+          >
+            <span className={`grid h-12 w-12 place-items-center rounded-xl ${i === 0 ? "bg-white/15 text-white" : "bg-mintsoft text-accent"}`}>
+              <a.icon className="h-6 w-6" aria-hidden />
+            </span>
+            <h2 className={`mt-4 text-h3 ${i === 0 ? "!text-white" : ""}`}>{a.title}</h2>
+            <p className={`mt-1 text-sm ${i === 0 ? "text-white/75" : "text-muted"}`}>{a.body}</p>
+            <span className={`mt-4 inline-flex items-center gap-2 font-head text-sm font-semibold ${i === 0 ? "text-white" : "text-brand"}`}>
+              {a.cta} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+            </span>
+          </a>
+        ))}
       </div>
     </section>
   );

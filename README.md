@@ -16,25 +16,31 @@ Deploys to Vercel as-is (`vercel.json`).
 
 | What | File |
 | --- | --- |
-| Phone, WhatsApp, address, hours, domain, rating | `src/content/site.ts` |
-| Doctors (bios, focus areas, photos) | `src/content/doctors.ts` |
+| Phone, WhatsApp, address, hours, domain, Google rating | `src/content/site.ts` |
+| Doctors (bios, focus areas) | `src/content/doctors.ts` |
+| Doctor photos | `public/images/doctors/<slug>.jpg` (picked up automatically at build) |
 | Departments, conditions, procedures | `src/content/departments.ts` |
-| Care programmes, patient journey, FAQs | `src/content/offers.ts` |
-| Colours and type scale | `src/app/globals.css` (`:root` tokens) |
-| Particle intro | `src/components/intro/` (`engine.ts` = three.js, `IntroLoader.tsx` = timing) |
-| Logo geometry (shared by SVG mark and particles) | `src/components/brand/geometry.ts` |
+| Care packages, patient journey, FAQs | `src/content/offers.ts` |
+| Colours and type scale (from the logo) | `src/app/globals.css` (`:root` tokens) |
+| Logo | `public/brand/primecare-mark.svg` |
+| Particle intro (three.js) | `src/components/intro/` |
+| On-page particle logo (2D canvas) | `src/components/particles/ParticleLogo.tsx` |
+
+Every particle effect samples its positions and colours from the logo SVG (`src/lib/logoPoints.ts`),
+so replacing that one file updates the intro and all on-page particles.
 
 The intro plays once per browser session, is skipped for `prefers-reduced-motion`,
-and falls back to an animated SVG when WebGL is unavailable. Press Esc or "Skip intro" to skip.
+and falls back to a static logo when WebGL is unavailable. Esc or "Skip intro" skips it.
 
 Appointment requests open WhatsApp with the details prefilled (no backend needed).
 
 ## Before launch
 
+- [ ] Doctor photos: save as `public/images/doctors/dr-rekha-p.jpg` and `dr-pavan-chandhar-d.jpg`, then rebuild
+- [ ] Logo: `primecare-mark.svg` is traced from the 150px Instagram picture; replace with the official vector file if available
 - [ ] Confirm phone / WhatsApp number (currently from Justdial) in `site.ts`
-- [ ] Confirm "Open 24 hours", insurance/cashless help, and the care programme contents
-- [ ] Confirm keyhole (laparoscopic) surgery is offered, and the ortho/urology services list
-- [ ] Doctor portraits: add to `public/images/doctors/` and set `photo` in `doctors.ts`
-- [ ] Official logo: replace the mark in `src/components/brand/` if the hospital has one
+- [ ] Confirm "Open 24 hours", insurance/cashless help, and the care package contents
+- [ ] Confirm laparoscopic surgery is offered, and the ortho/urology services list
 - [ ] Replace stock photos in `public/images/` with real hospital photography where possible (Unsplash licence)
 - [ ] Set the production domain in `site.ts` (`url`)
+- [ ] Update the Google rating in `site.ts` periodically

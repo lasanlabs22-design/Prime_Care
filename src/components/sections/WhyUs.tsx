@@ -1,67 +1,60 @@
-import Image from "next/image";
-import { BadgeCheck, HeartHandshake, MapPin, ShieldCheck } from "lucide-react";
+import { BadgeCheck, BedDouble, ClipboardList, FileCheck2, HeartHandshake, Siren, ArrowRight } from "lucide-react";
+import { ParticleLogo } from "@/components/particles/ParticleLogo";
+import { SectionHead } from "@/components/ui/SectionHead";
+import { delay } from "@/components/ui/icons";
 import { journey } from "@/content/offers";
 
 const reasons = [
-  { icon: BadgeCheck, title: "Consultant-led, always", body: "You see a specialist with a postgraduate surgical degree, not a rotating roster." },
-  { icon: ShieldCheck, title: "A plan before treatment", body: "Diagnosis, options, expected stay and recovery explained before anything begins." },
-  { icon: HeartHandshake, title: "Care through recovery", body: "Follow-up visits and dressing reviews with the same team that treated you." },
-  { icon: MapPin, title: "Central & easy to reach", body: "On SGS Arts College Road, convenient from across Tirupati." },
+  { icon: BadgeCheck, title: "Specialist consultants", body: "You are seen by doctors with postgraduate (MS) surgical qualifications in their speciality." },
+  { icon: ClipboardList, title: "A clear plan first", body: "Diagnosis, options, expected hospital stay and recovery are explained before treatment begins." },
+  { icon: BedDouble, title: "Comfortable stay", body: "Clean, bright rooms and attentive nursing through admission and recovery." },
+  { icon: Siren, title: "Round-the-clock care", body: "Deliveries, admissions and emergencies handled at any hour." },
+  { icon: FileCheck2, title: "Insurance assistance", body: "Our front desk helps with policy checks, pre-authorisation and claim paperwork." },
+  { icon: HeartHandshake, title: "Care through recovery", body: "Follow-up visits and reviews with the same team that treated you." },
 ];
 
 export function WhyUs() {
   return (
-    <section className="bg-paper py-24 lg:py-36">
-      <div className="wrap grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-        <div data-reveal className="relative">
-          <div className="relative aspect-[5/6] overflow-hidden rounded-[2.5rem]">
-            <Image src="/images/ward.jpg" alt="Bright, clean in-patient beds by a window" fill sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover" />
-          </div>
-          <div className="absolute -right-3 -bottom-8 w-60 overflow-hidden rounded-3xl border-[6px] border-paper shadow-2xl sm:-right-8 sm:w-72">
-            <div className="relative aspect-[4/3]">
-              <Image src="/images/newborn.jpg" alt="A newborn sleeping peacefully" fill sizes="18rem" className="object-cover" />
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <div data-reveal>
-            <p className="eyebrow">Why Prime Care</p>
-            <h2 className="mt-5 text-h2">
-              The reassurance of <em className="text-brand">knowing your doctor.</em>
-            </h2>
-            <p className="mt-5 text-lead text-muted">
-              Big-hospital standards of care, with the attention of a hospital where the consultants know every patient by name.
-            </p>
-          </div>
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2">
-            {reasons.map((r, i) => (
-              <li key={r.title} data-reveal style={{ "--d": `${i * 80}ms` } as React.CSSProperties}>
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-brand shadow-[0_0_0_1px_var(--line)]">
-                  <r.icon className="h-5 w-5" aria-hidden />
-                </span>
-                <h3 className="mt-4 font-sans text-base font-bold tracking-normal">{r.title}</h3>
-                <p className="mt-1.5 text-sm text-muted">{r.body}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+    <section className="section relative overflow-hidden bg-brand">
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(70%_80%_at_100%_0%,rgb(0_158_154/0.35),transparent_60%),radial-gradient(60%_70%_at_0%_100%,rgb(232_117_118/0.18),transparent_60%)]" />
+      <div className="absolute inset-y-0 right-[-10%] w-[55%] opacity-70">
+        <ParticleLogo tint="rgba(255,255,255,0.22)" count={2200} fit={0.85} size={1.7} />
       </div>
 
-      <div className="wrap mt-28 lg:mt-36">
-        <div data-reveal className="max-w-2xl">
-          <p className="eyebrow">Your journey</p>
-          <h2 className="mt-5 text-h2">Four calm steps, from worry to well.</h2>
-        </div>
-        <ol className="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
-          <span aria-hidden className="absolute top-7 right-0 left-0 hidden h-px bg-gradient-to-r from-brand/0 via-brand/40 to-brand/0 md:block" />
-          {journey.map((s, i) => (
-            <li key={s.step} data-reveal style={{ "--d": `${i * 120}ms` } as React.CSSProperties} className="relative">
-              <span className="relative grid h-14 w-14 place-items-center rounded-full bg-white font-serif text-lg text-brand shadow-[0_0_0_1px_var(--line),0_14px_30px_-14px_rgb(10_91_211/0.5)]">
-                {s.step}
+      <div className="wrap relative">
+        <SectionHead light eyebrow="Why choose Prime Care" title="Care you can count on" lead="What patients and families can expect from us, every time." />
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {reasons.map((r, i) => (
+            <div key={r.title} data-reveal style={delay(i * 70)} className="rounded-[1.25rem] border border-white/15 bg-white/[0.07] p-7 backdrop-blur-sm transition-colors hover:bg-white/[0.12]">
+              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white text-brand">
+                <r.icon className="h-6 w-6" aria-hidden />
               </span>
-              <h3 className="mt-6 font-serif text-2xl">{s.title}</h3>
+              <h3 className="mt-5 font-head text-lg font-semibold !text-white">{r.title}</h3>
+              <p className="mt-2 text-sm text-white/70">{r.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Journey() {
+  return (
+    <section className="section">
+      <div className="wrap">
+        <SectionHead eyebrow="How it works" title="Your treatment journey at Prime Care" lead="Four simple steps, from your first call to full recovery." />
+        <ol className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {journey.map((s, i) => (
+            <li key={s.step} data-reveal style={delay(i * 100)} className="card card-hover relative p-7">
+              <span className="font-head text-5xl font-bold text-lilac [-webkit-text-stroke:1.5px_var(--brand)]">{s.step}</span>
+              <h3 className="mt-4 text-h3">{s.title}</h3>
               <p className="mt-2 text-sm text-muted">{s.body}</p>
+              {i < journey.length - 1 ? (
+                <span className="absolute top-1/2 -right-5 z-10 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-accent text-white shadow-lg lg:grid">
+                  <ArrowRight className="h-4 w-4" aria-hidden />
+                </span>
+              ) : null}
             </li>
           ))}
         </ol>

@@ -6,8 +6,7 @@ export type Doctor = {
   qualifications: string[];
   role: string;
   department: string; // department slug
-  /** Drop a portrait into /public/images/doctors and set the path here. */
-  photo?: string;
+  // Portrait: save as public/images/doctors/<slug>.jpg (see DoctorPortrait).
   intro: string;
   about: string[];
   brings: { title: string; body: string }[];

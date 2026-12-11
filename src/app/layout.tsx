@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Inter, Poppins } from "next/font/google";
 import { IntroLoader } from "@/components/intro/IntroLoader";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -8,8 +8,8 @@ import { RevealObserver } from "@/components/ui/RevealObserver";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], style: ["normal", "italic"], display: "swap" });
-const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], display: "swap" });
+const poppins = Poppins({ variable: "--font-poppins", subsets: ["latin"], weight: ["400", "500", "600", "700"], style: ["normal", "italic"], display: "swap" });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#36103b",
 };
 
 // Runs before paint: flags JS, and decides whether the intro plays
@@ -68,13 +68,13 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${fraunces.variable} ${manrope.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${poppins.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body className="min-h-dvh bg-bg text-ink">
-        <a href="#main" className="fixed top-4 left-4 z-[110] -translate-y-24 rounded-full bg-brand px-5 py-3 text-sm font-bold text-white transition-transform focus:translate-y-0">
+        <a href="#main" className="fixed top-4 left-4 z-[110] -translate-y-24 rounded-lg bg-brand px-5 py-3 text-sm font-bold text-white transition-transform focus:translate-y-0">
           Skip to content
         </a>
         <IntroLoader />

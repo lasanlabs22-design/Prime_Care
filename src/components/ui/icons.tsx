@@ -8,3 +8,6 @@ export const deptIcon: Record<IconKey, LucideIcon> = {
   bone: Bone,
   kidney: Droplets,
 };
+
+/** Shorthand for staggered reveal delays. */
+export const delay = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;

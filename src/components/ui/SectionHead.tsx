@@ -5,19 +5,20 @@ export function SectionHead({
   title,
   lead,
   light = false,
-  center = false,
+  left = false,
 }: {
   eyebrow: string;
   title: ReactNode;
   lead?: ReactNode;
   light?: boolean;
-  center?: boolean;
+  left?: boolean;
 }) {
   return (
-    <div className={`max-w-3xl ${center ? "mx-auto text-center" : ""}`} data-reveal>
-      <p className={`eyebrow ${light ? "!text-sky-300" : ""}`}>{eyebrow}</p>
-      <h2 className={`mt-5 text-h2 ${light ? "text-white" : "text-ink"}`}>{title}</h2>
-      {lead ? <p className={`mt-5 text-lead ${light ? "text-white/70" : "text-muted"}`}>{lead}</p> : null}
+    <div className={`max-w-3xl ${left ? "" : "mx-auto text-center"}`} data-reveal>
+      <p className={`eyebrow ${light ? "!text-[#7fd6d2]" : ""}`}>{eyebrow}</p>
+      <h2 className={`mt-3 text-h2 ${light ? "!text-white" : ""}`}>{title}</h2>
+      <span className={`title-bar ${left ? "" : "mx-auto"}`} />
+      {lead ? <p className={`mt-5 text-lead ${light ? "text-white/75" : "text-muted"}`}>{lead}</p> : null}
     </div>
   );
 }

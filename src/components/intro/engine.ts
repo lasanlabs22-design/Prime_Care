@@ -1,145 +1,51 @@
-import {
-  AdditiveBlending,
-  BufferAttribute,
-  BufferGeometry,
-  Group,
-  PerspectiveCamera,
-  Points,
-  Scene,
-  ShaderMaterial,
-  WebGLRenderer,
-} from "three";
-import { RING, SNAKE, STAFF } from "@/components/brand/geometry";
+import { BufferAttribute, BufferGeometry, Group, NormalBlending, PerspectiveCamera, Points, Scene, ShaderMaterial, WebGLRenderer } from "three";
+import { prng, type LogoPoints } from "@/lib/logoPoints";
 
 /**
- * Particle intro: one Points draw call. Each particle carries a target on the
- * Prime Care mark (ring, staff, coiled serpent) and a start in a deep cloud;
- * the shader flies them in on staggered, swirling paths, then bursts them
- * outward toward the camera on exit.
+ * Particle intro: one Points draw call. Each particle's target and colour are
+ * sampled from the Prime Care logo; it starts in a wide cloud, flies in on a
+ * slow staggered swirl, holds, then bursts outward over the page on exit.
  */
 
 const TAU = Math.PI * 2;
+const LOGO_H = 4.4; // world height of the formed logo
 
-/** Deterministic PRNG so the formation is identical on every load. */
-function mulberry(seed: number) {
-  return () => {
-    seed |= 0;
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-type V3 = [number, number, number];
-type Part = { share: number; tone: number; sample: (r: () => number) => V3 };
-
-const gauss = (r: () => number) => (r() + r() + r() - 1.5) / 1.5;
-function onSphere(r: () => number): V3 {
-  const u = r() * 2 - 1;
-  const a = r() * TAU;
-  const s = Math.sqrt(1 - u * u);
-  return [s * Math.cos(a), u, s * Math.sin(a)];
-}
-
-const PARTS: Part[] = [
-  // Care ring, plus a faint outer halo.
-  {
-    share: 0.24,
-    tone: 0,
-    sample: (r) => {
-      const a = r() * TAU;
-      const rad = RING.r + gauss(r) * 0.025;
-      return [Math.cos(a) * rad, Math.sin(a) * rad, gauss(r) * 0.04];
-    },
-  },
-  {
-    share: 0.05,
-    tone: 0.1,
-    sample: (r) => {
-      const a = r() * TAU;
-      const rad = RING.r + 0.24 + gauss(r) * 0.05;
-      return [Math.cos(a) * rad, Math.sin(a) * rad, gauss(r) * 0.08];
-    },
-  },
-  // Staff: a slim cylinder with a knob at the top.
-  {
-    share: 0.15,
-    tone: 0.5,
-    sample: (r) => {
-      const a = r() * TAU;
-      const rad = 0.055 * Math.sqrt(r());
-      return [Math.cos(a) * rad, STAFF.bottom + (STAFF.top - STAFF.bottom) * r(), Math.sin(a) * rad];
-    },
-  },
-  {
-    share: 0.02,
-    tone: 0.5,
-    sample: (r) => {
-      const [x, y, z] = onSphere(r);
-      const k = 0.13 * Math.cbrt(r());
-      return [x * k, STAFF.top + 0.16 + y * k, z * k];
-    },
-  },
-  // Serpent body: a tube around the helix, fuller toward the head.
-  {
-    share: 0.4,
-    tone: 1,
-    sample: (r) => {
-      const t = Math.pow(r(), 0.85);
-      const c = SNAKE.at(t);
-      const [x, y, z] = onSphere(r);
-      const k = SNAKE.thickness(t) * (0.7 + 0.3 * r());
-      return [c.x + x * k, c.y + y * k * 0.8, c.z + z * k];
-    },
-  },
-  // Head.
-  {
-    share: 0.04,
-    tone: 1,
-    sample: (r) => {
-      const [x, y, z] = onSphere(r);
-      const k = Math.cbrt(r());
-      const ex = x * 0.19 * k, ey = y * 0.12 * k;
-      const a = 0.5; // tilt the head up and out
-      return [SNAKE.head.x + ex * Math.cos(a) - ey * Math.sin(a), SNAKE.head.y + ex * Math.sin(a) + ey * Math.cos(a), z * 0.11 * k];
-    },
-  },
-  // Ambient dust (tone -1): stays loose around the mark.
-  {
-    share: 0.1,
-    tone: -1,
-    sample: (r) => {
-      const [x, y, z] = onSphere(r);
-      const d = 2.6 + r() * 6;
-      return [x * d * 1.6, y * d, z * d * 0.6 - 1];
-    },
-  },
-];
-
-function build(count: number) {
-  const rand = mulberry(7);
-  const target = new Float32Array(count * 3);
-  const start = new Float32Array(count * 3);
-  const seed = new Float32Array(count * 4);
-  let i = 0;
-  for (const part of PARTS) {
-    const n = part === PARTS[PARTS.length - 1] ? count - i : Math.round(count * part.share);
-    for (let k = 0; k < n && i < count; k++, i++) {
-      const p = part.sample(rand);
-      target.set(p, i * 3);
-      const [sx, sy, sz] = onSphere(rand);
-      const d = 7 + rand() * 11;
-      start.set([sx * d * 1.4, sy * d, sz * d - 4], i * 3);
-      // delay, size, phase, tone
-      seed.set([rand(), 0.55 + rand() * 0.9, rand() * TAU, part.tone], i * 4);
+function build(points: LogoPoints, dust: number) {
+  const n = points.count + dust;
+  const rand = prng(7);
+  const target = new Float32Array(n * 3);
+  const start = new Float32Array(n * 3);
+  const color = new Float32Array(n * 3);
+  const seed = new Float32Array(n * 4);
+  const half = LOGO_H / 2;
+  for (let i = 0; i < n; i++) {
+    const isDust = i >= points.count;
+    if (!isDust) {
+      // Layers sit at slightly different depths so the sway reveals the logo's build.
+      target.set([points.pos[i * 2] * half, points.pos[i * 2 + 1] * half, points.layer[i] * 0.16 + (rand() - 0.5) * 0.05], i * 3);
+      const shade = 0.94 + rand() * 0.1;
+      color.set([points.col[i * 3] * shade, points.col[i * 3 + 1] * shade, points.col[i * 3 + 2] * shade], i * 3);
+    } else {
+      const a = rand() * TAU;
+      const d = 2.8 + rand() * 6;
+      target.set([Math.cos(a) * d * 1.5, Math.sin(a) * d, (rand() - 0.5) * 4 - 1], i * 3);
+      const teal = rand() > 0.5;
+      color.set(teal ? [0.55, 0.82, 0.8] : [0.78, 0.66, 0.8], i * 3);
     }
+    const u = rand() * 2 - 1;
+    const t = rand() * TAU;
+    const s = Math.sqrt(1 - u * u);
+    const dist = 8 + rand() * 12;
+    start.set([s * Math.cos(t) * dist * 1.5, u * dist, s * Math.sin(t) * dist - 5], i * 3);
+    // delay, size, phase, kind (0 logo, 1 dust)
+    seed.set([rand(), 0.7 + rand() * 0.6, rand() * TAU, isDust ? 1 : 0], i * 4);
   }
-  return { target, start, seed };
+  return { target, start, color, seed };
 }
 
 const vertex = /* glsl */ `
 attribute vec3 aStart;
+attribute vec3 aColor;
 attribute vec4 aSeed;
 uniform float uT;
 uniform float uExit;
@@ -152,50 +58,41 @@ varying float vA;
 vec3 rotY(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(c * p.x + s * p.z, p.y, -s * p.x + c * p.z); }
 
 void main() {
-  float tone = aSeed.w;
   float ph = aSeed.z;
+  bool dust = aSeed.w > 0.5;
   vec3 target = position;
   vec3 p;
   float alpha;
 
-  if (tone < -0.5) {
-    p = target + vec3(sin(uT * 0.3 + ph), cos(uT * 0.25 + ph), sin(uT * 0.2 + ph)) * 0.35;
-    alpha = 0.2 * clamp(uT * 0.7, 0.0, 1.0);
+  if (dust) {
+    p = target + vec3(sin(uT * 0.25 + ph), cos(uT * 0.2 + ph), 0.0) * 0.4;
+    alpha = 0.55 * clamp(uT * 0.5, 0.0, 1.0);
   } else {
-    // Staggered flight: each particle leaves the cloud at its own moment.
-    float k = clamp((uT - 0.1 - aSeed.x * 1.05) / 1.55, 0.0, 1.0);
+    // Slow, staggered flight: each particle leaves the cloud at its own moment.
+    float k = clamp((uT - 0.2 - aSeed.x * 1.7) / 2.4, 0.0, 1.0);
     float e = 1.0 - pow(1.0 - k, 4.0);
-    vec3 s = rotY(aStart, (1.0 - e) * 3.2);
+    vec3 s = rotY(aStart, (1.0 - e) * 3.6);
     p = mix(s, target, e);
-    p += vec3(sin(uT * 1.3 + ph), cos(uT * 1.1 + ph * 1.3), sin(uT * 0.9 + ph * 0.7)) * (1.0 - e) * 0.9;
-    p += vec3(sin(uT * 1.7 + ph), cos(uT * 1.5 + ph), 0.0) * 0.01;
-    alpha = mix(0.25, 0.95, e) * clamp(uT * 1.5, 0.0, 1.0);
+    p += vec3(sin(uT * 0.9 + ph), cos(uT * 0.8 + ph * 1.3), sin(uT * 0.7 + ph * 0.7)) * (1.0 - e) * 1.1;
+    p += vec3(sin(uT * 1.4 + ph), cos(uT * 1.2 + ph), 0.0) * 0.008;
+    alpha = mix(0.35, 1.0, e) * clamp(uT * 1.2, 0.0, 1.0);
   }
 
-  // Exit: burst outward and toward the camera.
-  float x = clamp((uExit - aSeed.x * 0.3) / 0.7, 0.0, 1.0);
+  // Exit: burst outward and toward the camera, fading as they go.
+  float x = clamp((uExit - aSeed.x * 0.35) / 0.65, 0.0, 1.0);
   x = x * x;
-  p += normalize(p + vec3(0.0001)) * x * 7.0;
-  p.z += x * 7.0;
+  vec3 dir = normalize(vec3(target.xy, 0.0) + vec3(0.0001, 0.0001, 0.0)) ;
+  p += dir * x * 9.0;
+  p.z += x * 6.0;
 
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * mv;
-  gl_PointSize = clamp(uSize * aSeed.y * uPR * (11.0 / -mv.z), 1.0, 48.0);
+  gl_PointSize = clamp(uSize * aSeed.y * uPR * (11.0 / -mv.z), 1.0, 40.0);
 
-  vec3 ringC = vec3(0.45, 0.64, 1.0);
-  vec3 staffC = vec3(0.93, 0.96, 1.0);
-  vec3 snakeC = mix(vec3(0.22, 0.86, 0.74), vec3(0.42, 0.68, 1.0), smoothstep(-1.5, 1.3, target.y));
-  vec3 col = tone < 0.3 ? ringC : (tone < 0.75 ? staffC : snakeC);
-  if (tone < -0.5) col = vec3(0.55, 0.7, 1.0);
-
-  // Light sweep rising through the mark.
-  float hl = tone < -0.5 ? 0.0 : exp(-pow((target.y - uSweep) * 2.4, 2.0));
-  col = mix(col, vec3(1.0), hl * 0.75);
-  alpha *= (1.0 + hl * 0.9) * (1.0 - x);
-  if (tone > 0.05 && tone < 0.2) alpha *= 0.45;
-
-  vCol = col;
-  vA = alpha;
+  // Soft light sweep rising through the logo.
+  float hl = dust ? 0.0 : exp(-pow((target.y - uSweep) * 2.2, 2.0));
+  vCol = mix(aColor, vec3(1.0), hl * 0.35);
+  vA = alpha * (1.0 - x);
 }
 `;
 
@@ -205,14 +102,16 @@ varying float vA;
 void main() {
   float d = length(gl_PointCoord - 0.5);
   if (d > 0.5) discard;
-  float a = smoothstep(0.5, 0.05, d);
+  float a = smoothstep(0.5, 0.32, d);
   gl_FragColor = vec4(vCol, vA * a);
 }
 `;
 
 export type IntroHandle = { exit: () => void; dispose: () => void };
 
-export function createIntro(canvas: HTMLCanvasElement, opts: { count: number; onAssembled: () => void }): IntroHandle {
+export const ASSEMBLED_AT = 3.9; // seconds: most particles are home
+
+export function createIntro(canvas: HTMLCanvasElement, opts: { points: LogoPoints; onAssembled: () => void }): IntroHandle {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
   const pr = Math.min(window.devicePixelRatio || 1, 2);
   renderer.setPixelRatio(pr);
@@ -222,10 +121,12 @@ export function createIntro(canvas: HTMLCanvasElement, opts: { count: number; on
   const camera = new PerspectiveCamera(35, 1, 0.1, 100);
   camera.position.set(0, 0, 11);
 
-  const { target, start, seed } = build(opts.count);
+  const dust = Math.round(opts.points.count * 0.06);
+  const { target, start, color, seed } = build(opts.points, dust);
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new BufferAttribute(target, 3));
   geometry.setAttribute("aStart", new BufferAttribute(start, 3));
+  geometry.setAttribute("aColor", new BufferAttribute(color, 3));
   geometry.setAttribute("aSeed", new BufferAttribute(seed, 4));
 
   const material = new ShaderMaterial({
@@ -234,11 +135,11 @@ export function createIntro(canvas: HTMLCanvasElement, opts: { count: number; on
     transparent: true,
     depthWrite: false,
     depthTest: false,
-    blending: AdditiveBlending,
+    blending: NormalBlending,
     uniforms: {
       uT: { value: 0 },
       uExit: { value: 0 },
-      uSize: { value: opts.count > 20000 ? 2.3 : 2.9 },
+      uSize: { value: 3.1 },
       uSweep: { value: -9 },
       uPR: { value: pr },
     },
@@ -263,12 +164,14 @@ export function createIntro(canvas: HTMLCanvasElement, opts: { count: number; on
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    // Fit the mark: half the screen height, never wider than ~78% of the width.
+    // Big logo: ~58% of the screen height, never wider than ~70% of the width.
     const visH = 2 * camera.position.z * Math.tan((camera.fov * Math.PI) / 360);
     const visW = visH * camera.aspect;
-    const diam = Math.min(visH * 0.5, visW * 0.74);
-    group.scale.setScalar(diam / (RING.r * 2));
-    group.position.y = visH * 0.06; // centre at 44% from the top, matching the iris
+    const logoW = LOGO_H * opts.points.aspect;
+    const scale = Math.min((visH * 0.58) / LOGO_H, (visW * 0.7) / logoW);
+    group.scale.setScalar(scale);
+    group.position.y = visH * 0.08; // centre at ~42% from the top, leaving room for the name
+    material.uniforms.uSize.value = Math.max(2.4, Math.min(3.4, 3.1 * scale));
   };
   resize();
   window.addEventListener("resize", resize);
@@ -282,21 +185,20 @@ export function createIntro(canvas: HTMLCanvasElement, opts: { count: number; on
     const t = (performance.now() - t0) / 1000;
     const u = material.uniforms;
     u.uT.value = t;
-    if (!assembled && t > 2.35) {
+    if (!assembled && t > ASSEMBLED_AT) {
       assembled = true;
       opts.onAssembled();
     }
-    // A light sweep every 2.6s once the mark has formed.
-    const sweepT = t - 1.7;
-    u.uSweep.value = sweepT > 0 ? -3.2 + ((sweepT % 2.6) / 1.4) * 6.4 : -9;
-    if (exitAt > 0) u.uExit.value = Math.min(1.2, (t - exitAt) / 1.1);
+    const sweepT = t - ASSEMBLED_AT + 0.4;
+    u.uSweep.value = sweepT > 0 ? -3.2 + ((sweepT % 3.2) / 1.8) * 6.4 : -9;
+    if (exitAt > 0) u.uExit.value = Math.min(1.2, (t - exitAt) / 1.4);
 
-    pointer.sx += (pointer.x - pointer.sx) * 0.05;
-    pointer.sy += (pointer.y - pointer.sy) * 0.05;
-    const settle = Math.min(1, t / 2.2);
+    pointer.sx += (pointer.x - pointer.sx) * 0.04;
+    pointer.sy += (pointer.y - pointer.sy) * 0.04;
+    const settle = Math.min(1, t / 4);
     const ease = 1 - Math.pow(1 - settle, 3);
-    group.rotation.y = (1 - ease) * -1.1 + Math.sin(t * 0.7) * 0.3 * ease + pointer.sx * 0.25;
-    group.rotation.x = pointer.sy * 0.12;
+    group.rotation.y = (1 - ease) * -0.9 + Math.sin(t * 0.55) * 0.16 * ease + pointer.sx * 0.15;
+    group.rotation.x = pointer.sy * 0.08;
 
     renderer.render(scene, camera);
     raf = requestAnimationFrame(frame);
