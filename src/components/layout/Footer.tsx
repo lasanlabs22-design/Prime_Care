@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { CalendarCheck, Clock, Facebook, Instagram, MapPin, Phone, Youtube } from "lucide-react";
+import { CalendarCheck, Clock, MapPin, Phone } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { ParticleLogo } from "@/components/particles/ParticleLogo";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { departments } from "@/content/departments";
 import { doctors } from "@/content/doctors";
 import { mapsLink, site } from "@/content/site";
@@ -44,16 +45,8 @@ export function Footer() {
           <Logo light />
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/65">{site.description}</p>
           <p className="mt-6 text-xs font-semibold tracking-[0.16em] text-white/50 uppercase">Follow us</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <a href={site.social.instagram} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-sm hover:bg-white/15">
-              <Instagram className="h-4 w-4" aria-hidden /> Instagram
-            </a>
-            <a href={site.social.youtube} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-sm hover:bg-white/15">
-              <Youtube className="h-4 w-4" aria-hidden /> YouTube
-            </a>
-            <a href={site.social.facebook} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-sm hover:bg-white/15">
-              <Facebook className="h-4 w-4" aria-hidden /> Facebook
-            </a>
+          <div className="mt-3">
+            <SocialLinks />
           </div>
         </div>
 
