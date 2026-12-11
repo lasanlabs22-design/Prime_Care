@@ -33,6 +33,9 @@ export function Footer() {
             <a href={site.phoneHref} className="btn btn-ghost-white">
               <Phone className="h-4 w-4" aria-hidden /> {site.phone}
             </a>
+            <a href={site.phone2Href} className="btn btn-ghost-white">
+              <Phone className="h-4 w-4" aria-hidden /> {site.phone2}
+            </a>
             <Link href="/contact#book" className="btn bg-accent text-white hover:bg-accent-deep">
               <CalendarCheck className="h-4 w-4" aria-hidden /> Book Appointment
             </Link>

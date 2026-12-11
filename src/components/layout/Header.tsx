@@ -31,16 +31,17 @@ function TopBar() {
           </span>
         </div>
         <div className="flex w-full items-center justify-between gap-5 md:w-auto">
-          <span className="flex items-center gap-2 font-semibold text-white">
-            <Phone className="h-3.5 w-3.5 text-[#7fd6d2]" aria-hidden />
-            <span className="hidden sm:inline">Appointments &amp; Emergency:</span>
+          {/* Both hospital lines on every screen size; the label only where there is room. */}
+          <span className="flex items-center gap-1.5 font-semibold whitespace-nowrap text-white sm:gap-2">
+            <Phone className="hidden h-3.5 w-3.5 text-[#7fd6d2] sm:block" aria-hidden />
+            <span className="hidden xl:inline">Appointments &amp; Emergency:</span>
             <a href={site.phoneHref} className="hover:underline">
               {site.phone}
             </a>
-            <span className="hidden text-white/40 lg:inline" aria-hidden>
+            <span className="text-white/40" aria-hidden>
               /
             </span>
-            <a href={site.phone2Href} className="hidden hover:underline lg:inline">
+            <a href={site.phone2Href} className="hover:underline">
               {site.phone2}
             </a>
           </span>
