@@ -33,6 +33,8 @@ export const site = {
 
   social: {
     instagram: "https://www.instagram.com/primecare_hospital_tirupati/",
+    youtube: "https://www.youtube.com/@primecarehospital-h2z",
+    facebook: "https://www.facebook.com/profile.php?id=61585344429943",
   },
 } as const;
 

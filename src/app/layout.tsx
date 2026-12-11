@@ -64,7 +64,7 @@ const jsonLd = {
     addressCountry: "IN",
   },
   medicalSpecialty: ["Obstetric", "Gynecologic", "Surgical", "Musculoskeletal", "Urologic"],
-  sameAs: [site.social.instagram],
+  sameAs: [site.social.instagram, site.social.youtube, site.social.facebook],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
