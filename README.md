@@ -27,7 +27,8 @@ Deploys to Vercel as-is (`vercel.json`).
 | On-page particle logo (WebGL) | `src/components/particles/ParticleLogo.tsx` |
 
 Every particle effect samples its positions and colours from the logo SVG (`src/lib/logoPoints.ts`),
-so replacing that one file updates the intro and all on-page particles.
+so replacing that one file updates the intro and all on-page particles. The caduceus shown on the way to
+the contact page is sampled the same way from `public/brand/caduceus.png`.
 
 The intro plays once per browser session, is skipped for `prefers-reduced-motion`,
 and falls back to a static logo when WebGL is unavailable. Esc or "Skip intro" skips it.
