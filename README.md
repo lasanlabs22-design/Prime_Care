@@ -24,7 +24,7 @@ Deploys to Vercel as-is (`vercel.json`).
 | Colours and type scale (from the logo) | `src/app/globals.css` (`:root` tokens) |
 | Logo | `public/brand/primecare-mark.svg` |
 | Particle intro (three.js) | `src/components/intro/` |
-| On-page particle logo (2D canvas) | `src/components/particles/ParticleLogo.tsx` |
+| On-page particle logo (WebGL) | `src/components/particles/ParticleLogo.tsx` |
 
 Every particle effect samples its positions and colours from the logo SVG (`src/lib/logoPoints.ts`),
 so replacing that one file updates the intro and all on-page particles.

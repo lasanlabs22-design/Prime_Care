@@ -19,7 +19,7 @@ export function PageBanner({
   return (
     <section className="relative overflow-hidden bg-[linear-gradient(120deg,#fbf6fb_0%,#f3e9f4_60%,#e3f3f2_100%)]">
       <div className="absolute inset-y-0 right-0 hidden w-[42%] md:block">
-        <ParticleLogo count={2200} fit={0.82} size={1.7} opacity={0.55} cx={0.6} />
+        <ParticleLogo count={10000} fit={0.82} opacity={0.55} cx={0.6} />
       </div>
       <div className="wrap relative py-14 lg:py-20">
         <nav aria-label="Breadcrumb" data-hero>

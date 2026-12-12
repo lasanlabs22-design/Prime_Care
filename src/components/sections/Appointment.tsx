@@ -9,8 +9,8 @@ export function Appointment({ defaultDept, defaultDoctor, id = "book" }: { defau
     <section id={id} className="section">
       <div className="wrap">
         <div className="relative isolate overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,#501c54_0%,#3a1240_55%,#0b6f6c_130%)] p-6 sm:p-10 lg:p-14">
-          <div className="absolute inset-y-0 left-[-8%] -z-10 hidden w-[55%] opacity-80 lg:block">
-            <ParticleLogo tint="rgba(255,255,255,0.2)" count={2000} fit={0.8} size={1.7} cx={0.45} cy={0.62} />
+          <div className="absolute inset-y-0 left-0 -z-10 hidden w-[46%] opacity-80 lg:block">
+            <ParticleLogo tint="#ffffff" opacity={0.15} count={12000} fit={0.8} coverage={0.6} />
           </div>
 
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
