@@ -37,7 +37,7 @@ Appointment requests open WhatsApp with the details prefilled (no backend needed
 
 ## Before launch
 
-- [x] Doctor photos added (`public/images/doctors/<slug>.png`, 512x568). Higher-resolution versions would look sharper on retina screens
+- [x] Doctor photos added (`public/images/doctors/<slug>.jpg`, enlarged from 512x568 originals). Higher-resolution versions would look sharper on retina screens
 - [ ] Logo: `primecare-mark.svg` is traced from the 150px Instagram picture; replace with the official vector file if available
 - [ ] Confirm +91 97319 92071 is the right WhatsApp number (second line +91 91218 21843 is from the client)
 - [ ] Confirm "Open 24 hours", insurance/cashless help, and the care package contents
