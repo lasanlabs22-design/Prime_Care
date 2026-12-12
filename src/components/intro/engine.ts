@@ -119,6 +119,8 @@ type Opts = {
   speed?: number;
   /** Formed height as a fraction of the screen height. */
   fit?: number;
+  /** Particle size multiplier (smaller = finer detail). */
+  size?: number;
   /** Vertical offset of the centre, as a fraction of screen height (up). */
   lift?: number;
 };
@@ -186,7 +188,7 @@ export function createIntro(canvas: HTMLCanvasElement, opts: Opts): IntroHandle 
     const scale = Math.min((visH * fit) / LOGO_H, (visW * 0.7) / logoW);
     group.scale.setScalar(scale);
     group.position.y = visH * lift; // centre above the middle, leaving room for the name
-    material.uniforms.uSize.value = Math.max(2.4, Math.min(3.4, 3.1 * scale));
+    material.uniforms.uSize.value = Math.max(2.4, Math.min(3.4, 3.1 * scale)) * (opts.size ?? 1);
   };
   resize();
   window.addEventListener("resize", resize);

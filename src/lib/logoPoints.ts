@@ -121,8 +121,8 @@ function framingCircle({ w, h, solid }: Pixels) {
  * instead of at random. With no clumps or gaps, small details such as the
  * mother and baby and the plus sign stay legible at on-page sizes.
  */
-export async function sampleLogoEven(count: number, src = LOGO_SRC, seed = 23): Promise<EvenLogoPoints> {
-  const pixels = await loadPixels(src);
+export async function sampleLogoEven(count: number, src = LOGO_SRC, seed = 23, res?: number): Promise<EvenLogoPoints> {
+  const pixels = await loadPixels(src, res);
   const { w, h, data, solid } = pixels;
   const rand = prng(seed);
   const pos = new Float32Array(count * 2);

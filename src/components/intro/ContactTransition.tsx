@@ -87,14 +87,15 @@ export function ContactTransition() {
       return;
     }
     Promise.all([import("./engine"), import("@/lib/caduceus")])
-      .then(([{ createIntro }, { caduceusPoints }]) => {
+      .then(async ([{ createIntro }, { caduceusPoints }]) => {
+        const points = await caduceusPoints(window.innerWidth < 768 ? 18000 : 32000);
         if (cancelled || !canvas.current) return;
-        const points = caduceusPoints(window.innerWidth < 768 ? 12000 : 22000);
         handle.current = createIntro(canvas.current, {
           points,
           speed: SPEED,
-          fit: 0.56,
-          lift: 0.07,
+          fit: 0.62,
+          lift: 0.08,
+          size: 0.72,
           onAssembled: () => {
             setFormed(true);
             timers.current.push(window.setTimeout(go, HOLD_MS));
