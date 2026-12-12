@@ -17,8 +17,8 @@ export function WhyUs() {
   return (
     <section className="section relative overflow-hidden bg-brand">
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(70%_80%_at_100%_0%,rgb(0_158_154/0.35),transparent_60%),radial-gradient(60%_70%_at_0%_100%,rgb(232_117_118/0.18),transparent_60%)]" />
-      <div className="absolute inset-y-0 right-[-10%] w-[55%] opacity-70">
-        <ParticleLogo tint="rgba(255,255,255,0.22)" count={2200} fit={0.85} size={1.7} />
+      <div className="absolute inset-y-0 right-0 hidden w-[52%] opacity-70 md:block">
+        <ParticleLogo tint="#ffffff" opacity={0.22} count={14000} fit={0.85} coverage={0.6} />
       </div>
 
       <div className="wrap relative">

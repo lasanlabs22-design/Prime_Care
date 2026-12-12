@@ -75,3 +75,74 @@ export async function sampleLogo(count: number, src = LOGO_SRC, seed = 11): Prom
   }
   return { count, aspect: w / h, pos, col, layer };
 }
+
+export type EvenLogoPoints = LogoPoints & {
+  /** Painted area of the logo, in the same normalised units as pos. */
+  area: number;
+  /** Circle enclosing the logo, for framing it inside round shapes. */
+  circle: { x: number; y: number; r: number };
+};
+
+/**
+ * Circle that frames the logo. The smallest enclosing circle (Badoiu-Clarkson)
+ * sits left of the logo's box centre because the P is heavier than the C, so the
+ * centre used is halfway between the two: balanced to the eye, nothing outside.
+ */
+function framingCircle({ w, h, solid }: Pixels) {
+  const rim: [number, number][] = [];
+  const point = (k: number): [number, number] => [(((k % w) + 0.5) / h) * 2 - w / h, 1 - ((Math.floor(k / w) + 0.5) / h) * 2];
+  for (let i = 0; i < solid.length; i++) {
+    const row = Math.floor(solid[i] / w);
+    const first = i === 0 || Math.floor(solid[i - 1] / w) !== row;
+    const last = i === solid.length - 1 || Math.floor(solid[i + 1] / w) !== row;
+    if (first || last) rim.push(point(solid[i]));
+  }
+  let x = 0, y = 0;
+  for (let step = 1; step <= 600; step++) {
+    let far = rim[0];
+    let r = 0;
+    for (const p of rim) {
+      const d = Math.hypot(p[0] - x, p[1] - y);
+      if (d > r) {
+        r = d;
+        far = p;
+      }
+    }
+    x += (far[0] - x) / (step + 1);
+    y += (far[1] - y) / (step + 1);
+  }
+  x /= 2;
+  y /= 2;
+  return { x, y, r: Math.max(...rim.map((p) => Math.hypot(p[0] - x, p[1] - y))) };
+}
+
+/**
+ * Like sampleLogo, but spreads the points evenly (R2 low-discrepancy sequence)
+ * instead of at random. With no clumps or gaps, small details such as the
+ * mother and baby and the plus sign stay legible at on-page sizes.
+ */
+export async function sampleLogoEven(count: number, src = LOGO_SRC, seed = 23): Promise<EvenLogoPoints> {
+  const pixels = await loadPixels(src);
+  const { w, h, data, solid } = pixels;
+  const rand = prng(seed);
+  const pos = new Float32Array(count * 2);
+  const col = new Float32Array(count * 3);
+  const layer = new Float32Array(count);
+  const jitter = 0.35 * Math.sqrt(solid.length / count); // a fraction of the point spacing, in pixels
+  for (let i = 0, n = 1; i < count && solid.length; n++) {
+    const fx = ((n * 0.7548776662466927) % 1) * w + (rand() - 0.5) * jitter;
+    const fy = ((n * 0.5698402909980532) % 1) * h + (rand() - 0.5) * jitter;
+    const px = Math.floor(fx);
+    const py = Math.floor(fy);
+    if (px < 0 || py < 0 || px >= w || py >= h) continue;
+    const k = py * w + px;
+    if (data[k * 4 + 3] <= 200) continue;
+    pos[i * 2] = (fx / h) * 2 - w / h;
+    pos[i * 2 + 1] = 1 - (fy / h) * 2;
+    const r = data[k * 4], g = data[k * 4 + 1], b = data[k * 4 + 2];
+    col.set([r / 255, g / 255, b / 255], i * 3);
+    layer[i] = g > r + 40 ? -1 : r > 180 ? 1 : 0;
+    i++;
+  }
+  return { count, aspect: w / h, pos, col, layer, area: (solid.length / (h * h)) * 4, circle: framingCircle(pixels) };
+}

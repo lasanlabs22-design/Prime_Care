@@ -63,12 +63,12 @@ export function Hero() {
         <div data-hero style={delay(150)} className="relative">
           <div className="relative mx-auto aspect-square w-full max-w-[34rem]">
             <div aria-hidden className="absolute inset-[6%] rounded-full bg-white shadow-[0_40px_100px_-40px_rgb(80_28_84/0.35)] ring-1 ring-line" />
-            <div aria-hidden className="absolute inset-[14%] rounded-full border border-dashed border-accent/30" />
+            <div aria-hidden className="absolute inset-[10%] rounded-full border border-dashed border-accent/30" />
             <div className="absolute inset-0">
-              <ParticleLogo count={5200} fit={0.6} size={2.1} />
+              <ParticleLogo count={16000} frame="circle" fit={0.73} />
             </div>
 
-            <div className="card absolute top-[8%] -left-2 flex items-center gap-3 p-3 pr-4 sm:left-0">
+            <div className="card absolute top-0 -left-2 flex items-center gap-3 p-3 pr-4 sm:left-0">
               <span className="icon-badge !h-10 !w-10 !rounded-xl">
                 <Clock className="h-5 w-5" aria-hidden />
               </span>
@@ -77,7 +77,7 @@ export function Hero() {
                 <span className="block text-xs text-muted">Deliveries &amp; emergencies</span>
               </span>
             </div>
-            <div className="card absolute right-0 bottom-[10%] flex items-center gap-3 p-3 pr-4">
+            <div className="card absolute right-0 bottom-0 sm:bottom-[4%] flex items-center gap-3 p-3 pr-4">
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-rosesoft text-rose">
                 <GraduationCap className="h-5 w-5" aria-hidden />
               </span>

@@ -18,8 +18,8 @@ const quick = [
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-brand-deep pb-28 text-white sm:pb-0">
-      <div className="absolute top-0 right-[-6%] hidden h-full w-[38%] opacity-60 lg:block">
-        <ParticleLogo tint="rgba(255,255,255,0.16)" count={1600} fit={0.78} size={1.6} cx={0.55} />
+      <div className="absolute top-0 right-0 hidden h-full w-[38%] opacity-60 lg:block">
+        <ParticleLogo tint="#ffffff" opacity={0.16} count={10000} fit={0.78} coverage={0.6} />
       </div>
 
       {/* Appointment strip */}
