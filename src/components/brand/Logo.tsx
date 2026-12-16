@@ -12,13 +12,11 @@ export function Logo({ light = false, compact = false }: { light?: boolean; comp
       <span className={`grid shrink-0 place-items-center ${light ? "rounded-xl bg-white p-1.5" : ""}`}>
         <LogoMark priority className={compact ? "h-10 w-auto" : "h-12 w-auto"} />
       </span>
-      <span className="flex flex-col leading-none whitespace-nowrap">
-        <span className={`font-head text-[1.3rem] font-bold tracking-tight ${light ? "text-white" : "text-brand"}`}>
+      <span className="flex flex-col items-center leading-none whitespace-nowrap">
+        <span className={`font-logo text-[1.3rem] font-bold tracking-tight ${light ? "text-white" : "text-brand"}`}>
           Prime Care <span className={light ? "text-[#7fd6d2]" : "text-accent"}>Hospital</span>
         </span>
-        <span className={`mt-1.5 text-[0.66rem] font-semibold tracking-[0.18em] uppercase ${light ? "text-white/60" : "text-muted"}`}>
-          Tirupati · Committed to Care
-        </span>
+        <span className={`-mr-[0.2em] mt-1.5 text-[0.66rem] font-semibold tracking-[0.2em] uppercase ${light ? "text-white/80" : "text-muted"}`}>Committed to Care</span>
       </span>
     </span>
   );
