@@ -5,6 +5,7 @@ import { IntroLoader } from "@/components/intro/IntroLoader";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { QuickDock } from "@/components/layout/QuickDock";
 import { RevealObserver } from "@/components/ui/RevealObserver";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -97,6 +98,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <QuickDock />
         <MobileActionBar />
         <RevealObserver />
       </body>
