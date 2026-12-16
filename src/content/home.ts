@@ -238,5 +238,16 @@ export const family: FamilyCard[] = [
   },
 ];
 
+/** Real, consented patient reviews only. The section stays hidden while this is empty. */
+export const stories: { name: string; treatment: string; quote: string }[] = [];
+
 /** Insurers and TPAs confirmed by the hospital. The logo rows stay hidden while this is empty. */
 export const insurers: { name: string; logo: string }[] = [];
+
+/** The patient's path through the hospital, told in photographs. */
+export const careSteps = [
+  { image: "/images/generated/care-welcome.webp", alt: "A receptionist guiding an elderly couple through their file", title: "A warm welcome", body: "Our front desk and nurses settle you in and explain what happens next." },
+  { image: "/images/generated/care-nursing.webp", alt: "A nurse checking the drip of a smiling patient in bed", title: "Nurses close by", body: "Pain, meals, medicines, worries: someone is there to help." },
+  { image: "/images/generated/care-recovery.webp", alt: "A physiotherapist supporting a patient with a walking frame", title: "Back on your feet", body: "Gentle support with your first steps, dressings and exercises after treatment." },
+  { image: "/images/generated/care-home.webp", alt: "A smiling patient leaving in a wheelchair with a nurse and family", title: "Home with a plan", body: "You leave knowing your medicines, your review date and who to call." },
+];
