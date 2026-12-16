@@ -1,3 +1,5 @@
+import { departments } from "./departments";
+
 export type Doctor = {
   slug: string;
   name: string;
@@ -142,3 +144,9 @@ export const doctors: Doctor[] = [
 ];
 
 export const getDoctor = (slug: string) => doctors.find((d) => d.slug === slug);
+
+/** Transparent portrait, for use on tinted grounds. */
+export const doctorCutout = (slug: string) => `/images/doctors/cutouts/${slug}.webp`;
+
+/** Doctors who see patients for a department: their own, plus any they lead. */
+export const doctorsFor = (dept: string) => doctors.filter((d) => d.department === dept || departments.some((x) => x.slug === dept && x.lead === d.slug));
