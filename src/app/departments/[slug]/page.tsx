@@ -6,8 +6,9 @@ import { ArrowRight, CalendarCheck, CircleCheck, GraduationCap, MessageCircle, P
 import { Appointment } from "@/components/sections/Appointment";
 import { DoctorPortrait } from "@/components/ui/DoctorPortrait";
 import { PageBanner } from "@/components/ui/PageBanner";
-import { delay, deptIcon } from "@/components/ui/icons";
-import { departments, getDepartment } from "@/content/departments";
+import { Gem } from "@/components/ui/Gem";
+import { delay, deptIcon, deptTone } from "@/components/ui/icons";
+import { departments, getDepartment, treatmentId } from "@/content/departments";
 import { getDoctor } from "@/content/doctors";
 import { site, whatsappLink } from "@/content/site";
 import { shareMeta } from "@/lib/share";
@@ -43,7 +44,7 @@ export default async function DepartmentPage({ params }: PageProps<"/departments
           <a href="#book" className="btn btn-primary">
             <CalendarCheck className="h-4 w-4" aria-hidden /> Book Appointment
           </a>
-          <a href={site.phoneHref} className="btn btn-accent">
+          <a href={site.phoneHref} className="btn btn-outline">
             <Phone className="h-4 w-4" aria-hidden /> Call Now
           </a>
         </div>
@@ -53,7 +54,7 @@ export default async function DepartmentPage({ params }: PageProps<"/departments
         <div className="wrap grid gap-10 lg:grid-cols-[1fr_22rem]">
           <div>
             <div data-reveal className="relative aspect-[16/8] overflow-hidden rounded-3xl">
-              <Image src={d.image} alt={d.imageAlt} fill priority sizes="(min-width: 1024px) 60vw, 92vw" className="object-cover" />
+              <Image src={d.image} alt={d.imageAlt} fill priority sizes="(min-width: 1024px) 60vw, 92vw" className="object-cover object-[50%_12%]" />
             </div>
             <div data-reveal className="mt-10">
               <p className="eyebrow">Overview</p>
@@ -81,10 +82,8 @@ export default async function DepartmentPage({ params }: PageProps<"/departments
               </div>
               <ul className="mt-6 grid gap-4 sm:grid-cols-2">
                 {d.procedures.map((p, i) => (
-                  <li key={p.name} data-reveal style={delay((i % 2) * 80)} className="card card-hover flex gap-4 p-5">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mintsoft text-accent">
-                      <Icon className="h-5 w-5" aria-hidden />
-                    </span>
+                  <li key={p.name} id={treatmentId(p.name)} data-reveal style={delay((i % 2) * 80)} className="card card-hover flex scroll-mt-12 gap-4 p-5 target:border-plum-400 target:shadow-[0_0_0_4px_rgb(169_91_177/0.16)]">
+                    <Gem icon={Icon} tone={deptTone[d.slug]} size="sm" />
                     <span>
                       <span className="block font-head font-semibold">{p.name}</span>
                       <span className="mt-1 block text-sm text-muted">{p.blurb}</span>
@@ -134,7 +133,7 @@ export default async function DepartmentPage({ params }: PageProps<"/departments
                         aria-current={on ? "page" : undefined}
                         className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium ${on ? "bg-brand text-white" : "text-ink/80 hover:bg-lilac hover:text-brand"}`}
                       >
-                        <OIcon className="h-4 w-4" aria-hidden /> {o.name}
+                        <OIcon weight="duotone" className="h-5 w-5" aria-hidden /> {o.name}
                       </Link>
                     </li>
                   );
