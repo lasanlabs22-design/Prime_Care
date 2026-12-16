@@ -1,5 +1,5 @@
 import { Appointment } from "@/components/sections/Appointment";
-import { CareSteps, Hospital, Maternity, Stories } from "@/components/sections/Care";
+import { CareSteps, Hospital, Maternity, SecondOpinion, Stories } from "@/components/sections/Care";
 import { Departments } from "@/components/sections/Departments";
 import { Experts } from "@/components/sections/Experts";
 import { Family } from "@/components/sections/Family";
@@ -39,6 +39,7 @@ export default function Home() {
       <Maternity />
       <CareSteps />
       <Hospital />
+      <SecondOpinion />
       <Stories />
       <Appointment />
       <Faq />

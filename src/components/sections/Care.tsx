@@ -4,7 +4,7 @@ import { ArrowRight, Quote } from "lucide-react";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { WhatsAppIcon } from "@/components/ui/SocialLinks";
 import { delay } from "@/components/ui/icons";
-import { careSteps, stories } from "@/content/home";
+import { careSteps, secondOpinion, stories } from "@/content/home";
 import { site, whatsappLink } from "@/content/site";
 import { slot } from "@/lib/media";
 
@@ -70,6 +70,49 @@ export function Maternity() {
           <Link href="/departments/obstetrics-gynaecology" className="btn btn-outline">
             See maternity care <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function SecondOpinion() {
+  return (
+    <section id="second-opinion" className="section bg-surface">
+      <div className="wrap">
+        <SectionHead eyebrow="Not sure about surgery?" title="Get a" accent="second opinion" lead="Been advised an operation somewhere else? Let our consultants look at your reports before you decide." />
+        <ol className="relative mx-auto mt-12 max-w-[62rem]">
+          <span aria-hidden className="absolute top-4 bottom-4 left-[1.25rem] w-[2px] -translate-x-1/2 rounded-full bg-[linear-gradient(180deg,var(--plum-200),var(--plum)_12%,var(--plum)_88%,var(--plum-200))] md:left-1/2" />
+          {secondOpinion.map((s, i) => {
+            const right = i % 2 === 0;
+            return (
+              <li key={s.title} data-reveal className="relative grid gap-5 pb-12 pl-14 last:pb-0 md:grid-cols-2 md:items-center md:gap-28 md:pb-14 md:pl-0">
+                <span aria-hidden className={`absolute top-0 left-0 z-10 grid h-10 w-10 place-items-center rounded-full bg-plum font-head text-[1.05rem] font-bold text-white ring-[6px] ring-surface md:left-1/2 md:h-12 md:w-12 md:-translate-x-1/2 md:-translate-y-1/2 md:text-[1.2rem] ${i < secondOpinion.length - 1 ? "md:top-[calc(50%-1.75rem)]" : "md:top-1/2"}`}>
+                  {i + 1}
+                </span>
+                <div className={`img-zoom relative aspect-[3/2] overflow-hidden rounded-[1.4rem] bg-plum-100 shadow-[0_24px_44px_-24px_rgb(54_16_59/0.5)] ${right ? "" : "md:order-2"}`}>
+                  <Image src={s.image} alt={s.alt} fill sizes="(min-width: 1024px) 440px, (min-width: 768px) 44vw, 82vw" className="object-cover" />
+                </div>
+                <div className={right ? "" : "md:text-right"}>
+                  <h3 className="text-[1.3rem] font-bold text-plum-600">{s.title}</h3>
+                  <p className="mt-2 text-[0.97rem] leading-relaxed text-muted">{s.body}</p>
+                  <a
+                    href={whatsappLink(s.message)}
+                    target="_blank"
+                    rel="noopener"
+                    className={`mt-4 flex min-h-11 items-center gap-2 border-t border-[#e3dde7] pt-1 text-[0.94rem] font-semibold text-ink hover:text-plum ${right ? "" : "md:flex-row-reverse"}`}
+                  >
+                    <WhatsAppIcon className="h-[1.15rem] w-[1.15rem] text-[#1faa53]" /> {s.cta}
+                  </a>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+        <div className="mt-10 text-center">
+          <a href={whatsappLink(secondOpinion[0].message)} target="_blank" rel="noopener" className="btn btn-primary">
+            <WhatsAppIcon className="h-[1.15rem] w-[1.15rem]" /> Get a second opinion
+          </a>
         </div>
       </div>
     </section>
