@@ -8,14 +8,14 @@ export function Appointment({ defaultDept, defaultDoctor, id = "book" }: { defau
   return (
     <section id={id} className="section">
       <div className="wrap">
-        <div className="relative isolate overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,#501c54_0%,#3a1240_55%,#0b6f6c_130%)] p-6 sm:p-10 lg:p-14">
+        <div className="relative isolate overflow-hidden rounded-[2rem] bg-[linear-gradient(120deg,#8a3f92,#6b2a71_45%,#501c54)] p-6 sm:p-10 lg:p-14">
           <div className="absolute inset-y-0 left-0 -z-10 hidden w-[46%] opacity-80 lg:block">
             <ParticleLogo tint="#ffffff" opacity={0.15} count={12000} fit={0.8} coverage={0.6} />
           </div>
 
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
             <div data-reveal className="text-white">
-              <p className="eyebrow !text-[#7fd6d2]">Book an Appointment</p>
+              <p className="eyebrow eyebrow-light">Book an Appointment</p>
               <h2 className="mt-3 text-h2 !text-white">Book your visit in under a minute</h2>
               <span className="title-bar" />
               <p className="mt-5 text-white/75">Share a few details and our front desk will confirm a time with the right consultant.</p>

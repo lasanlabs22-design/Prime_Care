@@ -1,15 +1,15 @@
-import { Appointment } from "@/components/sections/Appointment";
+import { BookBand } from "@/components/sections/BookBand";
 import { CareSteps, Hospital, Maternity, SecondOpinion, Stories } from "@/components/sections/Care";
 import { Departments } from "@/components/sections/Departments";
 import { Experts } from "@/components/sections/Experts";
-import { Family } from "@/components/sections/Family";
 import { Faq } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
-import { Insurance } from "@/components/sections/Insurance";
 import { Promises, Stats } from "@/components/sections/Promises";
 import { SignatureWork } from "@/components/sections/SignatureWork";
 import { Techniques } from "@/components/sections/Techniques";
 import { Visit } from "@/components/sections/Visit";
+import { Family } from "@/components/sections/Family";
+import { Insurance } from "@/components/sections/Insurance";
 import { SectionHead } from "@/components/ui/SectionHead";
 
 export default function Home() {
@@ -41,9 +41,9 @@ export default function Home() {
       <Hospital />
       <SecondOpinion />
       <Stories />
-      <Appointment />
-      <Faq />
       <Visit />
+      <Faq />
+      <BookBand />
     </>
   );
 }

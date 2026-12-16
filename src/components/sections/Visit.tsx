@@ -1,60 +1,45 @@
-import { Clock, MapPin, Navigation, Phone } from "lucide-react";
+import { MapPin, Navigation, Phone } from "lucide-react";
 import { SectionHead } from "@/components/ui/SectionHead";
-import { delay } from "@/components/ui/icons";
 import { mapsEmbed, mapsLink, site } from "@/content/site";
 
 export function Visit() {
-  const cards = [
-    { icon: MapPin, title: "Address", body: `${site.address.line1}, ${site.address.line2}`, href: mapsLink, cta: "Get directions", external: true },
-    { icon: Clock, title: "Timings", body: site.hours, href: "/contact#book", cta: "Book appointment" },
-  ];
   return (
     <section id="visit" className="section">
       <div className="wrap">
-        <SectionHead eyebrow="Visit Us" title="Find Prime Care Hospital" />
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {/* Two hospital lines, each its own tap-to-call link. */}
-          <div data-reveal style={delay(80)} className="card card-hover flex items-start gap-4 p-6 order-2">
-            <span className="icon-badge shrink-0">
-              <Phone className="h-6 w-6" aria-hidden />
+        <SectionHead eyebrow="Our Location" title="Prime Care in" accent="Tirupati" />
+        <div className="mx-auto mt-9 grid max-w-[64rem] gap-4 md:grid-cols-[1fr_1.35fr]">
+          <div data-reveal className="relative isolate flex flex-col overflow-hidden rounded-[1.25rem] bg-[linear-gradient(170deg,#a95bb1_0%,#7a3582_34%,#5d2363_100%)] p-6 text-white shadow-[0_10px_24px_-10px_rgb(107_42_113/0.6)]">
+            <span aria-hidden className="absolute -right-16 -bottom-20 -z-10 h-64 w-64 rounded-full border-[26px] border-white/[0.06]" />
+            <span className="grid h-14 w-14 place-items-center rounded-2xl border border-white/70 bg-white/10">
+              <MapPin className="h-6 w-6" aria-hidden />
             </span>
-            <span>
-              <span className="block font-head font-semibold text-ink">Phone</span>
-              {[
-                [site.phone, site.phoneHref],
-                [site.phone2, site.phone2Href],
-              ].map(([n, href]) => (
-                <a key={n} href={href} className="mt-1 flex items-center gap-2 text-sm text-muted hover:text-brand">
-                  {n} <span className="font-head text-xs font-semibold text-brand">Call</span>
-                </a>
-              ))}
-            </span>
-          </div>
-          {cards.map((c, i) => (
-            <a
-              key={c.title}
-              href={c.href}
-              {...(c.external ? { target: "_blank", rel: "noopener" } : {})}
-              data-reveal
-              style={delay(i * 160)}
-              className={`card card-hover flex items-start gap-4 p-6 ${i === 0 ? "order-1" : "order-3"}`}
-            >
-              <span className="icon-badge shrink-0">
-                <c.icon className="h-6 w-6" aria-hidden />
-              </span>
-              <span>
-                <span className="block font-head font-semibold text-ink">{c.title}</span>
-                <span className="mt-1 block text-sm text-muted">{c.body}</span>
-                <span className="mt-2 inline-flex items-center gap-1.5 font-head text-sm font-semibold text-brand">
-                  {c.title === "Address" ? <Navigation className="h-3.5 w-3.5" aria-hidden /> : null}
-                  {c.cta}
+            <h3 className="mt-6 text-xl font-bold !text-white">{site.name}</h3>
+            <span className="mt-2.5 block h-0.5 w-16 bg-white" />
+            <p className="mt-4 text-[0.95rem] leading-relaxed text-white/90">
+              {site.address.line1}, {site.address.line2}
+            </p>
+            <ul className="mt-5 space-y-2.5 text-[0.95rem]">
+              <li className="flex gap-3">
+                <Phone className="mt-1 h-4 w-4 shrink-0" aria-hidden />
+                <span className="flex flex-col gap-1">
+                  <a href={site.phoneHref} className="font-semibold hover:underline">
+                    {site.phone}
+                  </a>
+                  <a href={site.phone2Href} className="font-semibold hover:underline">
+                    {site.phone2}
+                  </a>
                 </span>
-              </span>
-            </a>
-          ))}
-        </div>
-        <div data-reveal className="card relative mt-6 h-[24rem] overflow-hidden p-0">
-          <iframe title={`Map showing ${site.name}`} src={mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="absolute inset-0 h-full w-full border-0" />
+              </li>
+            </ul>
+            <div className="mt-auto pt-7">
+              <a href={mapsLink} target="_blank" rel="noopener" className="btn btn-white w-full">
+                <Navigation className="h-4 w-4" aria-hidden /> Get Directions
+              </a>
+            </div>
+          </div>
+          <div data-reveal className="card relative min-h-[20rem] overflow-hidden md:min-h-[27rem]">
+            <iframe title={`Map showing ${site.name}`} src={mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="absolute inset-0 h-full w-full border-0" />
+          </div>
         </div>
       </div>
     </section>
