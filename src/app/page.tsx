@@ -1,14 +1,15 @@
 import { Appointment } from "@/components/sections/Appointment";
 import { Departments } from "@/components/sections/Departments";
 import { Experts } from "@/components/sections/Experts";
+import { Family } from "@/components/sections/Family";
 import { Faq } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
+import { Insurance } from "@/components/sections/Insurance";
 import { Offers } from "@/components/sections/Offers";
 import { Promises, Stats } from "@/components/sections/Promises";
 import { SignatureWork } from "@/components/sections/SignatureWork";
 import { Techniques } from "@/components/sections/Techniques";
 import { Visit } from "@/components/sections/Visit";
-import { Journey, WhyUs } from "@/components/sections/WhyUs";
 import { SectionHead } from "@/components/ui/SectionHead";
 
 export default function Home() {
@@ -33,9 +34,9 @@ export default function Home() {
           <Experts />
         </div>
       </section>
-      <WhyUs />
+      <Family />
+      <Insurance />
       <Offers />
-      <Journey />
       <Appointment />
       <Faq />
       <Visit />

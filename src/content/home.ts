@@ -167,3 +167,76 @@ export const signatureWork: SignatureWork[] = [
     ],
   },
 ];
+
+/** Who we care for. Arranged by person, so it never repeats the promises or the departments. */
+export type FamilyCard = {
+  title: string;
+  body: string;
+  image: string;
+  size: [number, number];
+  alt: string;
+  ground: string;
+  /** The photograph runs to its own right edge, so it must meet the panel's. */
+  flush?: boolean;
+  /** `treatment` must match a procedure name in content/departments.ts. */
+  links: { label: string; dept: string; treatment: string }[];
+};
+
+export const family: FamilyCard[] = [
+  {
+    title: "Expecting mothers",
+    body: "From the first check-up to holding your baby.",
+    image: "/images/generated/family-mother.webp",
+    size: [567, 1000],
+    alt: "A smiling pregnant woman with her hands on her belly",
+    ground: "linear-gradient(180deg, #fdeaf0 0%, #f4bccd 100%)",
+    links: [
+      { label: "Normal delivery", dept: "obstetrics-gynaecology", treatment: "Normal Delivery" },
+      { label: "Caesarean section", dept: "obstetrics-gynaecology", treatment: "Caesarean Section" },
+      { label: "High-risk pregnancy", dept: "obstetrics-gynaecology", treatment: "High-Risk Pregnancy Care" },
+    ],
+  },
+  {
+    title: "Women",
+    body: "Unhurried answers, from first periods to menopause.",
+    image: "/images/generated/family-woman.webp",
+    size: [673, 1000],
+    alt: "A confident woman in a plum kurta smiling",
+    ground: "linear-gradient(180deg, #f5e9f8 0%, #d8b4e0 100%)",
+    links: [
+      { label: "Periods & PCOS", dept: "obstetrics-gynaecology", treatment: "PCOS Management" },
+      { label: "Fibroids", dept: "obstetrics-gynaecology", treatment: "Myomectomy" },
+      { label: "Menopause", dept: "obstetrics-gynaecology", treatment: "Menopause Care" },
+    ],
+  },
+  {
+    title: "Men",
+    body: "Straightforward care, discussed in private.",
+    image: "/images/generated/family-man.webp",
+    size: [724, 1000],
+    alt: "A relaxed man in a teal shirt smiling",
+    ground: "linear-gradient(180deg, #e4f5f3 0%, #a3d8d2 100%)",
+    links: [
+      { label: "Kidney stones", dept: "urology", treatment: "Kidney Stone Treatment" },
+      { label: "Prostate problems", dept: "urology", treatment: "Prostate Care" },
+      { label: "Male fertility", dept: "urology", treatment: "Male Infertility Evaluation" },
+    ],
+  },
+  {
+    title: "Parents & grandparents",
+    body: "Less pain, easier movement, better days.",
+    image: "/images/generated/family-elders.webp",
+    size: [781, 1000],
+    alt: "A cheerful older couple standing close together",
+    ground: "linear-gradient(180deg, #e8f1fb 0%, #adcdea 100%)",
+    flush: true,
+    links: [
+      { label: "Joint pain & arthritis", dept: "orthopaedics", treatment: "Arthritis Management" },
+      { label: "Varicose veins", dept: "varicose-veins", treatment: "Varicose Vein Surgery" },
+      { label: "Hernia", dept: "general-surgery", treatment: "Hernia Repair" },
+    ],
+  },
+];
+
+/** Insurers and TPAs confirmed by the hospital. The logo rows stay hidden while this is empty. */
+export const insurers: { name: string; logo: string }[] = [];
