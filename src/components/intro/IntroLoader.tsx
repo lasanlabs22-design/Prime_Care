@@ -133,11 +133,11 @@ export function IntroLoader() {
       ) : null}
 
       <div className="intro-copy absolute inset-x-0 top-[76%] flex flex-col items-center px-6 text-center">
-        <p className="intro-fade font-head text-[clamp(1.9rem,4.4vw,3.2rem)] leading-none font-semibold tracking-tight text-brand">
+        <p className="intro-fade font-logo text-[clamp(1.9rem,4.4vw,3.2rem)] leading-none font-semibold tracking-tight text-brand">
           Prime Care <span className="text-accent">Hospital</span>
         </p>
         <p className="intro-fade mt-3 text-[0.72rem] font-semibold tracking-[0.4em] text-muted uppercase">Tirupati</p>
-        <p className="intro-fade mt-4 font-head text-base font-medium text-rose italic">Committed to Care</p>
+        <p className="intro-fade mt-4 font-logo text-base font-medium text-rose italic">Committed to Care</p>
       </div>
 
       <div className="intro-copy absolute inset-x-0 bottom-0 flex items-end justify-between px-[var(--gutter)] pb-6 text-[0.7rem] font-semibold tracking-[0.2em] text-muted uppercase">

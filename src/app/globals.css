@@ -3,12 +3,18 @@
 /* ── Design tokens: taken from the Prime Care logo ─────────────── */
 :root {
   --bg: #ffffff;
-  --lilac: #f8f2f8; /* soft section background */
+  --lilac: #f9f3f9; /* soft section background */
+  --surface: #f5f4f7; /* neutral section background */
+  --plum-100: #f4e9f5; /* pills, icon grounds */
+  --plum-200: #e8d6ea; /* pill borders */
+  --plum-400: #a95bb1; /* light end of the button gradient */
+  --plum: #8a3f92; /* two-tone heading accent, same hue as the logo purple */
+  --plum-600: #6b2a71;
   --mintsoft: #e8f6f5;
   --rosesoft: #fdeeee;
   --ink: #1e1630;
   --muted: #5f5a6e;
-  --line: #ece4ee;
+  --line: #ebe5ee;
   --brand: #501c54; /* logo purple */
   --brand-deep: #36103b;
   --accent: #009e9a; /* logo teal */
@@ -22,6 +28,12 @@
 @theme inline {
   --color-bg: var(--bg);
   --color-lilac: var(--lilac);
+  --color-surface: var(--surface);
+  --color-plum-100: var(--plum-100);
+  --color-plum-200: var(--plum-200);
+  --color-plum-400: var(--plum-400);
+  --color-plum: var(--plum);
+  --color-plum-600: var(--plum-600);
   --color-mintsoft: var(--mintsoft);
   --color-rosesoft: var(--rosesoft);
   --color-ink: var(--ink);
@@ -34,16 +46,19 @@
   --color-rose: var(--rose);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-head: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-head: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-hero: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-dm-serif), ui-serif, Georgia, serif;
+  --font-logo: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 
-  --text-display: clamp(2.1rem, 4.4vw, 3.6rem);
+  --text-display: clamp(2.1rem, 4.2vw, 3.25rem);
   --text-display--line-height: 1.15;
-  --text-h2: clamp(1.75rem, 3vw, 2.6rem);
-  --text-h2--line-height: 1.2;
-  --text-h3: clamp(1.15rem, 1.5vw, 1.35rem);
+  --text-h2: clamp(1.6rem, 3vw, 2.3rem);
+  --text-h2--line-height: 1.15;
+  --text-h3: clamp(1.1rem, 1.4vw, 1.25rem);
   --text-h3--line-height: 1.35;
-  --text-lead: clamp(1rem, 1.2vw, 1.125rem);
-  --text-lead--line-height: 1.7;
+  --text-lead: clamp(0.95rem, 1.1vw, 1.03rem);
+  --text-lead--line-height: 1.65;
 }
 
 @layer base {
@@ -52,6 +67,7 @@
     color: var(--ink);
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    scroll-padding-top: 4.8rem; /* the sticky header */
   }
   body {
     font-family: var(--font-sans);
@@ -61,8 +77,8 @@
   }
   h1, h2, h3, h4 {
     font-family: var(--font-head);
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-weight: 700;
+    letter-spacing: -0.022em;
     text-wrap: balance;
     color: var(--ink);
   }
@@ -73,37 +89,41 @@
     outline-offset: 3px;
     border-radius: 6px;
   }
-  [id] { scroll-margin-top: 8.5rem; }
 }
 
 @layer components {
   .wrap {
     width: 100%;
-    max-width: 80rem;
+    max-width: 75rem;
     margin-inline: auto;
     padding-inline: var(--gutter);
   }
-  .section { padding-block: clamp(4rem, 8vw, 6.5rem); }
+  .section { padding-block: clamp(3rem, 6vw, 5rem); }
 
-  /* Centred section title with the traditional divider bar */
+  /* Pill label above every section heading */
   .eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-family: var(--font-head);
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: var(--plum-100);
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--plum);
   }
+  .eyebrow-light { background: rgb(255 255 255 / 0.14); color: #fff; }
   .title-bar {
     display: block;
-    width: 3.5rem;
-    height: 4px;
+    width: 4.5rem;
+    height: 3px;
     margin-top: 1rem;
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--brand) 0 55%, var(--accent) 55% 100%);
+    background: var(--rose);
   }
 
   .btn {
@@ -113,20 +133,22 @@
     gap: 0.55rem;
     min-height: 3rem;
     padding: 0 1.4rem;
-    border-radius: 0.75rem;
-    font-family: var(--font-head);
-    font-weight: 600;
-    font-size: 0.92rem;
+    border-radius: 0.875rem;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: -0.01em;
     white-space: nowrap;
-    transition: background-color 0.25s, color 0.25s, box-shadow 0.25s, transform 0.25s;
+    transition: background 0.25s, color 0.25s, box-shadow 0.25s, transform 0.25s, filter 0.25s;
   }
   .btn:hover { transform: translateY(-1px); }
-  .btn-primary { background: var(--brand); color: #fff; box-shadow: 0 8px 20px -10px rgb(80 28 84 / 0.6); }
-  .btn-primary:hover { background: var(--brand-deep); }
+  .btn svg { flex-shrink: 0; }
+  .btn-primary { background: linear-gradient(135deg, #9d4da6 0%, var(--plum-600) 60%, var(--brand) 100%); color: #fff; box-shadow: 0 10px 18px -8px rgb(107 42 113 / 0.55); }
+  .btn-primary:hover { filter: brightness(1.08); box-shadow: 0 14px 24px -8px rgb(107 42 113 / 0.6); }
   .btn-accent { background: var(--accent); color: #fff; box-shadow: 0 8px 20px -10px rgb(0 158 154 / 0.6); }
   .btn-accent:hover { background: var(--accent-deep); }
-  .btn-outline { background: #fff; color: var(--brand); box-shadow: inset 0 0 0 1.5px var(--brand); }
-  .btn-outline:hover { background: var(--brand); color: #fff; }
+  .btn-outline { background: #fff; color: var(--plum); box-shadow: inset 0 0 0 1px var(--plum-200); }
+  .btn-outline:hover { background: var(--plum-100); }
   .btn-white { background: #fff; color: var(--brand); }
   .btn-white:hover { background: var(--lilac); }
   .btn-ghost-white { color: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.5); }
@@ -136,13 +158,13 @@
     background: #fff;
     border: 1px solid var(--line);
     border-radius: 1.25rem;
-    box-shadow: 0 2px 6px rgb(30 22 48 / 0.04), 0 18px 40px -28px rgb(80 28 84 / 0.28);
+    box-shadow: 0 2px 10px rgb(107 42 113 / 0.05);
   }
   .card-hover { transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s; }
   .card-hover:hover {
     transform: translateY(-4px);
-    border-color: rgb(0 158 154 / 0.45);
-    box-shadow: 0 2px 6px rgb(30 22 48 / 0.04), 0 28px 50px -26px rgb(80 28 84 / 0.4);
+    border-color: var(--plum-200);
+    box-shadow: 0 14px 28px -6px rgb(107 42 113 / 0.16);
   }
   .icon-badge {
     display: grid;
@@ -164,6 +186,71 @@
     font-size: 0.8rem;
     font-weight: 600;
   }
+  .no-bar { scrollbar-width: none; }
+  .no-bar::-webkit-scrollbar { display: none; }
+
+  /* Search field used for treatments and doctors */
+  .search-field {
+    width: 100%;
+    height: 3rem;
+    padding: 0 3.25rem 0 1.75rem;
+    border-radius: 999px;
+    border: 1px solid #e1d8e5;
+    background: #fff;
+    font-size: 0.95rem;
+    color: var(--ink);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .search-field::placeholder { color: var(--muted); }
+  .search-field:focus { outline: none; border-color: var(--plum-400); box-shadow: 0 0 0 4px rgb(169 91 177 / 0.14); }
+  .search-field::-webkit-search-cancel-button { display: none; }
+
+  /* Icon tile: two-tone glyph on a quiet tint of its own colour. No gloss, no bevels. */
+  .gem {
+    --g: #7a3582;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 28%;
+    color: var(--g);
+    background: color-mix(in srgb, var(--g) 10%, white);
+  }
+  .gem svg [opacity="0.2"] { opacity: 0.3; }
+  .gem[data-tone="rose"] { --g: #c23c68; }
+  .gem[data-tone="teal"] { --g: #007f7c; }
+  .gem[data-tone="amber"] { --g: #b4660c; }
+  .gem[data-tone="indigo"] { --g: #5646c0; }
+  .gem[data-tone="blue"] { --g: #1f6da6; }
+  /* 3D object rising out of its tile */
+  .icon3d {
+    --g: #7a3582;
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    border-radius: 28%;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--g) 9%, white), color-mix(in srgb, var(--g) 21%, white));
+  }
+  .icon3d img {
+    position: absolute;
+    bottom: 9%;
+    left: 50%;
+    width: 100%;
+    height: 106%;
+    max-width: none;
+    object-fit: contain;
+    object-position: bottom;
+    translate: -50% 0;
+    filter: drop-shadow(0 6px 7px rgb(54 16 59 / 0.22));
+    transition: translate 0.45s var(--ease-out), scale 0.45s var(--ease-out);
+  }
+  li:hover > .icon3d img, li:hover > * > .icon3d img { translate: -50% -5%; scale: 1.05; }
+  .icon3d[data-tone="rose"] { --g: #c23c68; }
+  .icon3d[data-tone="teal"] { --g: #007f7c; }
+  .icon3d[data-tone="amber"] { --g: #d98a1f; }
+  .icon3d[data-tone="indigo"] { --g: #5646c0; }
+  .on-dark .gem { color: #fff; background: rgb(255 255 255 / 0.12); }
+  .on-dark .gem svg [opacity="0.2"] { opacity: 0.35; }
+
   .img-zoom img { transition: transform 0.9s var(--ease-out); }
   .img-zoom:hover img { transform: scale(1.06); }
 }
@@ -250,6 +337,56 @@
   color: transparent;
 }
 
+/* ── Hero ─────────────────────────────────────────────────────── */
+/* Oversized serif name that passes behind the doctors. The size is the column
+   divided by the measured width of "Prime Care" so it always spans the column. */
+.hero-word {
+  font-family: var(--font-display);
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+.hero-word span {
+  background: linear-gradient(to bottom, var(--plum-600) 8%, rgb(107 42 113 / 0) 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Quick contact dock (right edge) ─────────────────────────── */
+/* In: the tab glides from the edge, then its buttons pop up one by one. Out: the reverse, quicker. */
+.dock { transition: visibility 0s; }
+.dock-tab { transition: translate 0.7s var(--ease-out), opacity 0.35s ease; }
+.dock-item { transition: opacity 0.35s ease, scale 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); transition-delay: calc(0.22s + var(--i) * 0.11s); }
+.dock[data-hidden="true"] { visibility: hidden; transition-delay: 0.5s; }
+.dock[data-hidden="true"] .dock-tab { translate: 140% 0; opacity: 0; transition: translate 0.45s cubic-bezier(0.5, 0, 0.75, 0) 0.06s, opacity 0.3s ease 0.2s; }
+.dock[data-hidden="true"] .dock-item { opacity: 0; scale: 0.4; transition-duration: 0.22s; transition-timing-function: ease-in; transition-delay: calc((2 - var(--i)) * 0.04s); }
+
+/* ── Closing card ─────────────────────────────────────────────── */
+.band { --px: 0; --py: 0; perspective: 1100px; }
+.band-layer { translate: calc(var(--px) * var(--d)) calc(var(--py) * var(--d) * 0.6); transition: translate 0.5s var(--ease-out); }
+.band-note {
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 30px 50px -18px rgb(30 6 38 / 0.6), 0 8px 16px -8px rgb(30 6 38 / 0.35);
+  transform: perspective(1100px) rotateY(calc(9deg + var(--px) * 4deg)) rotateX(calc(var(--py) * -3deg));
+  transition: transform 0.5s var(--ease-out);
+}
+/* A soft sweep of light crossing the room behind the nurse: wide, blurred, no edge. */
+.sweep {
+  position: absolute;
+  inset-block: -30%;
+  left: 0;
+  width: 46%;
+  pointer-events: none;
+  transform: translateX(-130%) skewX(-16deg);
+  background: linear-gradient(90deg, transparent 0%, rgb(255 236 246 / 0.05) 18%, rgb(255 236 246 / 0.2) 40%, rgb(255 242 249 / 0.3) 50%, rgb(255 236 246 / 0.2) 60%, rgb(255 236 246 / 0.05) 82%, transparent 100%);
+  filter: blur(14px);
+  animation: sweep 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes sweep {
+  0%, 6% { transform: translateX(-130%) skewX(-16deg); }
+  52%, 100% { transform: translateX(250%) skewX(-16deg); }
+}
+
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
@@ -268,6 +405,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .pulse-dot::after { animation: none; }
+  .pulse-dot::after, .sweep { animation: none; }
+  .dock .dock-tab, .dock .dock-item { translate: none !important; scale: none !important; transition: opacity 0.3s ease !important; }
   .js [data-reveal], .js [data-hero] { opacity: 1; transform: none; transition: none; }
 }

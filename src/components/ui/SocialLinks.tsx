@@ -1,4 +1,4 @@
-import { siFacebook, siInstagram, siYoutube } from "simple-icons";
+import { siFacebook, siInstagram, siWhatsapp, siYoutube } from "simple-icons";
 import { site } from "@/content/site";
 
 /**
@@ -48,5 +48,14 @@ export function SocialLinks({ size = "md" }: { size?: keyof typeof sizes }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Official WhatsApp glyph, in the current text colour. */
+export function WhatsAppIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
+      <path d={siWhatsapp.path} />
+    </svg>
   );
 }
