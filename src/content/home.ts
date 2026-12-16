@@ -238,6 +238,12 @@ export const family: FamilyCard[] = [
   },
 ];
 
+export const secondOpinion = [
+  { image: "/images/generated/opinion-share.webp", alt: "A patient photographing her medical reports with a phone at home", title: "Share your reports", body: "Send your symptoms, scans and recent test results to our front desk.", cta: "WhatsApp your reports", message: "Hello Prime Care, I would like a second opinion. I am sharing my reports here." },
+  { image: "/images/generated/opinion-specialist.webp", alt: "A senior doctor explaining a knee X-ray to the same patient", title: "Meet the specialist", body: "The right consultant goes through your case and explains what they see, in plain language.", cta: "Ask for a consultation", message: "Hello Prime Care, I would like to meet a specialist for a second opinion." },
+  { image: "/images/generated/opinion-decide.webp", alt: "The patient talking over her options with her husband, file in hand", title: "Decide in your own time", body: "Go ahead with surgery, wait, or try treatment without surgery. The choice stays with you.", cta: "Book an appointment", message: "Hello Prime Care, I would like to book an appointment." },
+] as const;
+
 /** Real, consented patient reviews only. The section stays hidden while this is empty. */
 export const stories: { name: string; treatment: string; quote: string }[] = [];
 
