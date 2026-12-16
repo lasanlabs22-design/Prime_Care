@@ -5,6 +5,7 @@ import { Faq } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
 import { Offers } from "@/components/sections/Offers";
 import { Promises, Stats } from "@/components/sections/Promises";
+import { SignatureWork } from "@/components/sections/SignatureWork";
 import { Techniques } from "@/components/sections/Techniques";
 import { Visit } from "@/components/sections/Visit";
 import { Journey, WhyUs } from "@/components/sections/WhyUs";
@@ -25,6 +26,7 @@ export default function Home() {
         </div>
       </section>
       <Techniques />
+      <SignatureWork />
       <Doctors />
       <WhyUs />
       <Offers />
