@@ -23,8 +23,8 @@ export const departments: Department[] = [
     name: "Obstetrics & Gynaecology",
     short: "Women's Health",
     icon: "women",
-    image: "/images/maternity.jpg",
-    imageAlt: "Expectant mother forming a heart with her hands over her belly",
+    image: "/images/generated/technique-maternity.webp",
+    imageAlt: "A nurse placing a newborn in the arms of a smiling mother",
     lead: "dr-rekha-p",
     summary: "Pregnancy, delivery and lifelong women's health, from adolescence to menopause.",
     intro:
@@ -58,8 +58,8 @@ export const departments: Department[] = [
     name: "General & Laparoscopic Surgery",
     short: "Surgery",
     icon: "surgery",
-    image: "/images/surgery-team.jpg",
-    imageAlt: "Surgeons in scrubs operating under theatre lights",
+    image: "/images/generated/technique-laparoscopy.webp",
+    imageAlt: "A surgical team in blue gowns watching a monitor during keyhole surgery",
     lead: "dr-pavan-chandhar-d",
     summary: "Hernia, gallbladder, appendix, piles and more, with keyhole options where suitable.",
     intro:
@@ -93,8 +93,8 @@ export const departments: Department[] = [
     name: "Varicose Vein Clinic",
     short: "Vein Care",
     icon: "vein",
-    image: "/images/checkup.jpg",
-    imageAlt: "Clinician checking a patient's health in a consultation room",
+    image: "/images/generated/technique-daycare.webp",
+    imageAlt: "A nurse handing a file to a patient who is ready to go home",
     lead: "dr-pavan-chandhar-d",
     summary: "Swollen, painful leg veins assessed and treated before they cause ulcers.",
     intro:
@@ -119,8 +119,8 @@ export const departments: Department[] = [
     name: "Orthopaedics",
     short: "Bones & Joints",
     icon: "bone",
-    image: "/images/xray.jpg",
-    imageAlt: "X-ray films of a hand on a light box",
+    image: "/images/generated/care-recovery.webp",
+    imageAlt: "A physiotherapist supporting a patient with a walking frame",
     summary: "Fractures, joint pain, back pain and sports injuries.",
     intro:
       "Diagnosis and treatment for bones, joints and muscles: fractures and injuries, arthritis, back and neck pain, and rehabilitation advice to get you moving again.",
@@ -144,8 +144,8 @@ export const departments: Department[] = [
     name: "Urology & Andrology",
     short: "Urology & Men's Health",
     icon: "kidney",
-    image: "/images/stethoscope.jpg",
-    imageAlt: "Doctor holding a stethoscope",
+    image: "/images/generated/technique-urology.webp",
+    imageAlt: "A technician performing a kidney ultrasound on a patient",
     lead: "dr-vinay-bharadwaj",
     summary: "Kidney stones, prostate and urinary problems, and men's reproductive health.",
     intro:
@@ -175,3 +175,15 @@ export const departments: Department[] = [
 ];
 
 export const getDepartment = (slug: string) => departments.find((d) => d.slug === slug);
+
+/** Transparent 3D illustration for a department. */
+export const departmentArt = (slug: string) => `/images/generated/dept-${slug}.webp`;
+
+/** Link to one treatment on its department page. */
+export const treatmentId = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+export const treatmentHref = (dept: string, name: string) => `/departments/${dept}#${treatmentId(name)}`;
