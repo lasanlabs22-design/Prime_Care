@@ -80,7 +80,7 @@ export default async function DoctorPage({ params }: PageProps<"/doctors/[slug]"
                     <a href={site.phoneHref} className="btn btn-outline">
                       <Phone className="h-4 w-4" aria-hidden /> Call
                     </a>
-                    <a href={whatsappLink(`Hello Prime Care, I would like an appointment with ${d.name}.`)} target="_blank" rel="noopener" className="btn btn-accent">
+                    <a href={whatsappLink(`Hello Prime Care, I would like an appointment with ${d.name}.`)} target="_blank" rel="noopener" className="btn btn-outline">
                       <MessageCircle className="h-4 w-4" aria-hidden /> WhatsApp
                     </a>
                   </div>

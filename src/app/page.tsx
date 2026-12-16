@@ -1,6 +1,6 @@
 import { Appointment } from "@/components/sections/Appointment";
 import { Departments } from "@/components/sections/Departments";
-import { Doctors } from "@/components/sections/Doctors";
+import { Experts } from "@/components/sections/Experts";
 import { Faq } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
 import { Offers } from "@/components/sections/Offers";
@@ -27,7 +27,12 @@ export default function Home() {
       </section>
       <Techniques />
       <SignatureWork />
-      <Doctors />
+      <section id="doctors" className="section bg-lilac">
+        <div className="wrap">
+          <SectionHead eyebrow="Our Consultants" title="Meet our" accent="experts" lead="Choose a doctor by speciality, or type the problem you need help with." />
+          <Experts />
+        </div>
+      </section>
       <WhyUs />
       <Offers />
       <Journey />
