@@ -11,16 +11,10 @@ const links = [
   { label: "Facebook", href: site.social.facebook, path: siFacebook.path, fill: `#${siFacebook.hex}` },
 ];
 
-const sizes = {
-  sm: { list: "gap-1.5", tile: "h-6 w-6 rounded-md", icon: "h-4 w-4" },
-  md: { list: "gap-3", tile: "h-12 w-12 rounded-xl ring-1 ring-white/20", icon: "h-6 w-6" },
-};
-
-export function SocialLinks({ size = "md" }: { size?: keyof typeof sizes }) {
-  const s = sizes[size];
-  const gradId = `pc-ig-gradient-${size}`;
+export function SocialLinks() {
+  const gradId = "pc-ig-gradient";
   return (
-    <ul className={`flex flex-wrap items-center ${s.list}`}>
+    <ul className="flex flex-wrap items-center gap-3">
       {links.map((l) => (
         <li key={l.label}>
           <a
@@ -29,9 +23,9 @@ export function SocialLinks({ size = "md" }: { size?: keyof typeof sizes }) {
             rel="noopener"
             aria-label={`Prime Care Hospital on ${l.label}`}
             title={l.label}
-            className={`grid place-items-center bg-white shadow-sm transition-transform duration-300 hover:-translate-y-0.5 hover:scale-105 ${s.tile}`}
+            className="grid h-12 w-12 place-items-center rounded-xl bg-white shadow-sm ring-1 ring-white/20 transition-transform duration-300 hover:-translate-y-0.5 hover:scale-105"
           >
-            <svg viewBox="0 0 24 24" className={s.icon} aria-hidden>
+            <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden>
               {l.fill === null ? (
                 <defs>
                   <radialGradient id={gradId} cx="0.3" cy="1.07" r="1.3">
