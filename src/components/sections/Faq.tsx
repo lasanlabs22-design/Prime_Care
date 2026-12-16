@@ -1,30 +1,41 @@
-import { Phone, Plus } from "lucide-react";
+"use client";
+
+import { useState } from "react";
+import { ChevronDown, Plus } from "lucide-react";
 import { SectionHead } from "@/components/ui/SectionHead";
-import { faqs } from "@/content/offers";
-import { site } from "@/content/site";
+import { faqs } from "@/content/faqs";
+import { site, whatsappLink } from "@/content/site";
+
+const FIRST = 6;
 
 export function Faq() {
+  const [all, setAll] = useState(false);
   return (
-    <section className="section bg-lilac">
-      <div className="wrap max-w-4xl">
-        <SectionHead eyebrow="FAQs" title="Frequently asked questions" />
-        <div className="mt-12 space-y-3" data-reveal>
+    <section id="faq" className="section bg-lilac">
+      <div className="wrap">
+        <SectionHead eyebrow="Got Questions?" title="Frequently asked" accent="questions" />
+        <div className="mx-auto mt-9 max-w-[47.5rem] space-y-3" data-reveal>
           {faqs.map((f, i) => (
-            <details key={f.q} className="card group overflow-hidden" open={i === 0}>
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-6 py-5 font-head text-base font-semibold text-ink [&::-webkit-details-marker]:hidden">
+            <details key={f.q} className="card group overflow-hidden !rounded-[1.1rem] transition-colors open:border-plum-200" hidden={!all && i >= FIRST}>
+              <summary className="flex min-h-[3.75rem] cursor-pointer list-none items-center justify-between gap-6 px-5 py-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
                 {f.q}
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-mintsoft text-accent transition-all duration-300 group-open:rotate-45 group-open:bg-brand group-open:text-white">
-                  <Plus className="h-4 w-4" aria-hidden />
-                </span>
+                <Plus className="h-5 w-5 shrink-0 text-plum transition-transform duration-300 group-open:rotate-45" aria-hidden />
               </summary>
-              <p className="border-t border-line px-6 py-5 text-muted">{f.a}</p>
+              <p className="px-5 pb-5 text-[0.95rem] leading-relaxed text-muted">{f.a}</p>
             </details>
           ))}
         </div>
-        <p className="mt-8 text-center text-sm text-muted">
-          Still have a question?{" "}
-          <a href={site.phoneHref} className="inline-flex items-center gap-1 font-semibold text-brand">
-            <Phone className="h-3.5 w-3.5" aria-hidden /> Call {site.phone}
+        {all ? null : (
+          <div className="mt-5 text-center">
+            <button type="button" onClick={() => setAll(true)} className="inline-flex min-h-11 items-center gap-2 text-[0.95rem] font-semibold text-plum">
+              Show more questions <ChevronDown className="h-4 w-4" aria-hidden />
+            </button>
+          </div>
+        )}
+        <p className="mt-4 text-center text-sm text-muted">
+          Still have questions? Message us on WhatsApp at{" "}
+          <a href={whatsappLink("Hello Prime Care, I have a question.")} target="_blank" rel="noopener" className="font-bold whitespace-nowrap text-plum">
+            {site.phone}
           </a>
         </p>
       </div>
